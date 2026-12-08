@@ -82,8 +82,10 @@ function isValidMessage(data) {
 }
 
 function loadSharedMessage() {
-    const prefix = "#gift=";
-    if (!window.location.hash.startsWith(prefix)) {
+    const legacyPrefix = "#gift=";
+    const prefix = "#gift?";
+    const hash = window.location.hash;
+    if (!hash.startsWith(legacyPrefix) && !hash.startsWith(prefix)) {
         setGiftMessage(defaultMessage);
         setGiftOpen(false);
         setAppStatus("");
@@ -91,7 +93,18 @@ function loadSharedMessage() {
     }
 
     try {
-        const data = JSON.parse(decodeURIComponent(window.location.hash.slice(prefix.length)));
+        let data;
+        if (hash.startsWith(legacyPrefix)) {
+            data = JSON.parse(decodeURIComponent(hash.slice(legacyPrefix.length)));
+        } else {
+            const params = new URLSearchParams(hash.slice(prefix.length));
+            data = {
+                recipient: params.get("to"),
+                message: params.get("msg"),
+                sender: params.get("from")
+            };
+        }
+
         if (!isValidMessage(data)) {
             throw new Error("The shared message has an invalid data shape.");
         }
@@ -152,7 +165,12 @@ function saveMessage(event) {
     }
 
     const shareUrl = new URL(window.location.href);
-    shareUrl.hash = `gift=${encodeURIComponent(JSON.stringify(messageData))}`;
+    const messageParams = new URLSearchParams({
+        to: messageData.recipient,
+        msg: messageData.message,
+        from: messageData.sender
+    });
+    shareUrl.hash = `gift?${messageParams.toString()}`;
     shareUrlInput.value = shareUrl.toString();
     shareStatus.textContent = "";
     setAppStatus("");
