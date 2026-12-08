@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e7">
+    <title>A Little Gift for You</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="experience">
+        <p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+
+        <section class="gift-scene" aria-label="An animated gift and a personal letter">
+            <div class="confetti" aria-hidden="true"></div>
+
+            <article class="letter" aria-live="polite" aria-hidden="true">
+                <p class="letter-greeting">Dear <span id="recipient">you</span>,</p>
+                <p id="message" class="letter-message">I made this little gift just for you.</p>
+                <p class="letter-signoff">With love,</p>
+                <p id="sender" class="letter-sender">someone special</p>
+                <span class="letter-seal" aria-hidden="true">♡</span>
+            </article>
+
+            <button class="gift-button" id="gift-button" type="button" aria-label="Open the gift">
+                <svg class="gift-illustration" viewBox="0 0 260 230" aria-hidden="true">
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <polygon class="box-left" points="32,83 130,128 130,211 32,166"></polygon>
+                        <polygon class="box-right" points="130,128 228,83 228,166 130,211"></polygon>
+                        <polygon class="box-inside" points="32,83 130,38 228,83 130,128"></polygon>
+                        <polygon class="box-bottom" points="45,85 130,46 215,85 130,124"></polygon>
+                        <polygon class="box-ribbon-left" points="76,103 87,108 87,191 76,186"></polygon>
+                        <polygon class="box-ribbon-right" points="173,108 184,103 184,186 173,191"></polygon>
+                        <text class="box-heart" x="130" y="175" text-anchor="middle">♡</text>
+                    </g>
+                    <g class="gift-lid">
+                        <polygon class="lid-left" points="28,68 130,21 130,48 28,95"></polygon>
+                        <polygon class="lid-right" points="130,21 232,68 232,95 130,48"></polygon>
+                        <polygon class="lid-top" points="28,68 130,21 232,68 130,115"></polygon>
+                        <polygon class="lid-ribbon-vertical" points="124,24 136,29 136,112 124,107"></polygon>
+                        <polygon class="lid-ribbon-cross" points="32,66 130,111 228,66 228,75 130,120 32,75"></polygon>
+                    </g>
+                </svg>
+            </button>
+
+            <div class="controls">
+                <button class="button button-secondary" id="replay-button" type="button" hidden>Replay</button>
+                <button class="button button-primary" id="customize-button" type="button">Create your own</button>
+            </div>
+            <p class="status-message" id="app-status" role="status" aria-live="polite" hidden></p>
+        </section>
+    </main>
+
+    <dialog class="customize-dialog" id="customize-dialog">
+        <form id="customize-form">
+            <button class="close-button" id="close-dialog" type="button" aria-label="Close">×</button>
+            <p class="dialog-eyebrow">MAKE IT PERSONAL</p>
+            <h1>Create your own</h1>
+
+            <label for="recipient-input">Who is it for?</label>
+            <input id="recipient-input" name="recipient" maxlength="24" value="you" required>
+
+            <label for="message-input">Your message</label>
+            <textarea id="message-input" name="message" maxlength="110" rows="3" required>I made this little gift just for you.</textarea>
+
+            <label for="sender-input">From</label>
+            <input id="sender-input" name="sender" maxlength="24" value="someone special" required>
+
+            <button class="button button-primary submit-button" type="submit">Wrap it up</button>
+            <p class="dialog-status" id="customize-status" role="status" aria-live="polite"></p>
+        </form>
+    </dialog>
+
+    <dialog class="customize-dialog share-dialog" id="share-dialog">
+        <div class="share-content">
+            <button class="close-button" id="close-share-dialog" type="button" aria-label="Close">×</button>
+            <p class="dialog-eyebrow">YOUR GIFT IS READY</p>
+            <h1>Share your message</h1>
+            <p class="share-description">Only this special link contains your message. Anyone with the link can open it.</p>
+            <label for="share-url">Gift link</label>
+            <input id="share-url" type="url" readonly>
+            <div class="share-actions">
+                <button class="button button-secondary" id="copy-link" type="button">Copy link</button>
+                <button class="button button-primary" id="share-link-button" type="button">Share</button>
+            </div>
+            <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
