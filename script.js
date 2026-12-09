@@ -29,6 +29,7 @@ const defaultMessage = {
 };
 
 let animationTimer = 0;
+let pendingMessage = null;
 
 function setAppStatus(message) {
     appStatus.textContent = message;
@@ -36,6 +37,10 @@ function setAppStatus(message) {
 }
 
 function setGiftOpen(isOpen) {
+    if (isOpen) {
+        setGiftMessage(pendingMessage || defaultMessage);
+    }
+
     scene.classList.toggle("is-open", isOpen);
     giftButton.setAttribute("aria-label", isOpen ? "Close the gift" : "Open the gift");
     letter.setAttribute("aria-hidden", String(!isOpen));
@@ -81,11 +86,37 @@ function isValidMessage(data) {
         && data.sender.length <= 24;
 }
 
+function encodeUtf8ToBase64Url(data) {
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    let binary = "";
+
+    for (let index = 0; index < bytes.length; index += 1) {
+        binary += String.fromCharCode(bytes[index]);
+    }
+
+    return btoa(binary)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/g, "");
+}
+
+function decodeBase64UrlUtf8(payload) {
+    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized.padEnd(normalized.length + ((4 - normalized.length % 4) % 4), "=");
+    const binary = atob(padded);
+    const bytes = Uint8Array.from(binary, function (character) {
+        return character.charCodeAt(0);
+    });
+
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+
 function loadSharedMessage() {
     const legacyPrefix = "#gift=";
     const prefix = "#gift?";
     const hash = window.location.hash;
     if (!hash.startsWith(legacyPrefix) && !hash.startsWith(prefix)) {
+        pendingMessage = defaultMessage;
         setGiftMessage(defaultMessage);
         setGiftOpen(false);
         setAppStatus("");
@@ -95,7 +126,13 @@ function loadSharedMessage() {
     try {
         let data;
         if (hash.startsWith(legacyPrefix)) {
-            data = JSON.parse(decodeURIComponent(hash.slice(legacyPrefix.length)));
+            const payload = hash.slice(legacyPrefix.length);
+
+            try {
+                data = decodeBase64UrlUtf8(payload);
+            } catch (base64Error) {
+                data = JSON.parse(decodeURIComponent(payload));
+            }
         } else {
             const params = new URLSearchParams(hash.slice(prefix.length));
             data = {
@@ -109,11 +146,13 @@ function loadSharedMessage() {
             throw new Error("The shared message has an invalid data shape.");
         }
 
-        setGiftMessage(data);
+        pendingMessage = data;
+        setGiftMessage(defaultMessage);
         setGiftOpen(false);
         setAppStatus("Hadiah siap. Klik kotaknya untuk membaca pesan.");
     } catch (error) {
         console.error("Loading shared message failed:", error);
+        pendingMessage = defaultMessage;
         setGiftMessage(defaultMessage);
         setGiftOpen(false);
         setAppStatus("Tautan hadiah ini tidak valid atau pesannya rusak.");
@@ -154,7 +193,8 @@ function saveMessage(event) {
         message: values[1],
         sender: values[2]
     };
-    setGiftMessage(messageData);
+    pendingMessage = messageData;
+    setGiftMessage(defaultMessage);
     setGiftOpen(false);
     customizeStatus.textContent = "";
     customizeDialog.close();
@@ -165,12 +205,7 @@ function saveMessage(event) {
     }
 
     const shareUrl = new URL(window.location.href);
-    const messageParams = new URLSearchParams({
-        to: messageData.recipient,
-        msg: messageData.message,
-        from: messageData.sender
-    });
-    shareUrl.hash = `gift?${messageParams.toString()}`;
+    shareUrl.hash = `gift=${encodeUtf8ToBase64Url(messageData)}`;
     shareUrlInput.value = shareUrl.toString();
     shareStatus.textContent = "";
     setAppStatus("");
