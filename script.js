@@ -222,7 +222,7 @@ function loadSharedMessage() {
             data = {
                 recipient: params.get("to"),
                 message: params.get("msg"),
-                sender: params.get("from")
+                sender: params.get("form")
             };
         }
 
