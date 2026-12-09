@@ -24,6 +24,24 @@ body {
     background-size: auto, 23px 27px, 31px 29px, auto;
 }
 
+body[data-background="blush"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.9), transparent 56%),
+        radial-gradient(circle at 15% 18%, rgba(204, 139, 151, 0.18) 0 1px, transparent 2px),
+        radial-gradient(circle at 79% 71%, rgba(204, 139, 151, 0.2) 0 1px, transparent 2px),
+        #faeceb;
+    background-size: auto, 23px 27px, 31px 29px, auto;
+}
+
+body[data-background="garden"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.9), transparent 56%),
+        radial-gradient(circle at 15% 18%, rgba(110, 142, 106, 0.18) 0 1px, transparent 2px),
+        radial-gradient(circle at 79% 71%, rgba(110, 142, 106, 0.2) 0 1px, transparent 2px),
+        #edf1e8;
+    background-size: auto, 23px 27px, 31px 29px, auto;
+}
+
 button,
 input,
 textarea {
@@ -56,6 +74,22 @@ button {
     z-index: 2;
     top: 28px;
     margin: 0;
+}
+
+.eyebrow-trigger {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+.eyebrow-trigger:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
 
 .gift-scene {
@@ -139,6 +173,30 @@ button {
     font-size: 21px;
 }
 
+.letter[data-paper-design="botanical"] {
+    background:
+        radial-gradient(ellipse at 16% 22%, rgba(112, 145, 105, 0.2) 0 2px, transparent 2.8px),
+        radial-gradient(ellipse at 82% 76%, rgba(112, 145, 105, 0.18) 0 2px, transparent 2.8px),
+        linear-gradient(135deg, #fbfcf4, #f1f3e7);
+    background-size: 28px 34px, 34px 28px, auto;
+}
+
+.letter[data-paper-design="botanical"]::before {
+    border-color: rgba(112, 145, 105, 0.35);
+}
+
+.letter[data-paper-design="confetti"] {
+    background:
+        radial-gradient(circle at 18% 24%, rgba(211, 143, 125, 0.23) 0 2px, transparent 2.8px),
+        radial-gradient(circle at 78% 69%, rgba(190, 166, 103, 0.24) 0 2px, transparent 2.8px),
+        linear-gradient(135deg, #fffdfa, #fbf5e9);
+    background-size: 31px 29px, 37px 33px, auto;
+}
+
+.letter[data-paper-design="confetti"]::before {
+    border-color: rgba(211, 143, 125, 0.32);
+}
+
 .gift-button {
     position: absolute;
     z-index: 2;
@@ -201,6 +259,60 @@ button {
     fill: #eee8d8;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
+}
+
+.gift-scene[data-box-color="rose"] .box-left,
+.gift-scene[data-box-color="rose"] .lid-left {
+    fill: #a84c65;
+}
+
+.gift-scene[data-box-color="rose"] .box-right,
+.gift-scene[data-box-color="rose"] .box-bottom,
+.gift-scene[data-box-color="rose"] .lid-right {
+    fill: #87384f;
+}
+
+.gift-scene[data-box-color="rose"] .box-inside {
+    fill: #662b3c;
+}
+
+.gift-scene[data-box-color="rose"] .lid-top {
+    fill: #bd6277;
+    stroke: #87384f;
+}
+
+.gift-scene[data-box-color="rose"] .box-ribbon-left,
+.gift-scene[data-box-color="rose"] .box-ribbon-right,
+.gift-scene[data-box-color="rose"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="rose"] .lid-ribbon-cross {
+    fill: #f0d7a8;
+}
+
+.gift-scene[data-box-color="forest"] .box-left,
+.gift-scene[data-box-color="forest"] .lid-left {
+    fill: #496c58;
+}
+
+.gift-scene[data-box-color="forest"] .box-right,
+.gift-scene[data-box-color="forest"] .box-bottom,
+.gift-scene[data-box-color="forest"] .lid-right {
+    fill: #345241;
+}
+
+.gift-scene[data-box-color="forest"] .box-inside {
+    fill: #253b31;
+}
+
+.gift-scene[data-box-color="forest"] .lid-top {
+    fill: #62846b;
+    stroke: #345241;
+}
+
+.gift-scene[data-box-color="forest"] .box-ribbon-left,
+.gift-scene[data-box-color="forest"] .box-ribbon-right,
+.gift-scene[data-box-color="forest"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="forest"] .lid-ribbon-cross {
+    fill: #e2c481;
 }
 
 .lid-left {
@@ -337,6 +449,8 @@ button {
 
 .customize-dialog {
     width: min(90vw, 390px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
     padding: 30px;
     border: 1px solid rgba(159, 140, 107, 0.25);
     border-radius: 8px;
@@ -353,6 +467,115 @@ button {
 .customize-dialog form {
     display: grid;
     gap: 10px;
+}
+
+.dialog-fields {
+    display: grid;
+    gap: 10px;
+}
+
+.dialog-fields[hidden] {
+    display: none;
+}
+
+.design-options {
+    min-width: 0;
+    margin: 5px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.design-options legend {
+    margin-bottom: 6px;
+    color: #625e68;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.design-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.design-choice {
+    display: flex;
+    min-width: 0;
+    min-height: 36px;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border: 1px solid #e0d9ce;
+    border-radius: 5px;
+    background: #fff;
+    color: #625e68;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    text-align: left;
+}
+
+.design-choice[aria-pressed="true"] {
+    border-color: #aa9167;
+    background: #faf7f0;
+    color: #28283b;
+    box-shadow: 0 0 0 1px rgba(170, 145, 103, 0.16);
+}
+
+.design-choice:focus-visible {
+    outline: 2px solid rgba(170, 145, 103, 0.5);
+    outline-offset: 2px;
+}
+
+.design-swatch {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    border: 1px solid rgba(40, 40, 59, 0.1);
+    border-radius: 4px;
+}
+
+.swatch-midnight {
+    background: linear-gradient(135deg, #35364d 50%, #c7a568 50%);
+}
+
+.swatch-rose {
+    background: linear-gradient(135deg, #bd6277 50%, #f0d7a8 50%);
+}
+
+.swatch-forest {
+    background: linear-gradient(135deg, #62846b 50%, #e2c481 50%);
+}
+
+.swatch-classic {
+    background: linear-gradient(135deg, #fffefa 50%, #d7cebe 50%);
+}
+
+.swatch-botanical {
+    background:
+        radial-gradient(circle, #78946f 1px, transparent 1.5px),
+        #f1f3e7;
+    background-size: 7px 7px;
+}
+
+.swatch-confetti {
+    background:
+        radial-gradient(circle, #d38f7d 1px, transparent 1.5px),
+        #fbf5e9;
+    background-size: 7px 7px;
+}
+
+.swatch-warm {
+    background: #f5f0e7;
+}
+
+.swatch-blush {
+    background: #faeceb;
+}
+
+.swatch-garden {
+    background: #edf1e8;
 }
 
 .share-content {
@@ -527,5 +750,1481 @@ button {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
     }
 }
+
+.illustration-alt {
+    display: none;
+}
+
+.gift-scene:is([data-box-design="hatbox"], [data-box-design="cottage"], [data-box-design="chest"]) .illustration-cube {
+    display: none;
+}
+
+.gift-scene[data-box-design="hatbox"] .illustration-hatbox,
+.gift-scene[data-box-design="cottage"] .illustration-cottage,
+.gift-scene[data-box-design="chest"] .illustration-chest {
+    display: block;
+}
+
+.gift-scene.is-open .illustration-alt .gift-lid {
+    transform: translateY(-28px) rotate(-6deg);
+}
+
+.illustration-alt .gift-lid polygon,
+.illustration-alt .gift-lid path {
+    stroke: none;
+}
+
+.hb-body {
+    fill: #ead0ba;
+}
+
+.hb-band {
+    fill: #b9573b;
+}
+
+.hb-inside {
+    fill: #7e4f3d;
+}
+
+.hb-heart {
+    fill: #b9573b;
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+.hb-lid-side {
+    fill: #dcb99f;
+}
+
+.hb-lid-top {
+    fill: #f3dcc9;
+    stroke: rgba(120, 70, 50, 0.25);
+}
+
+.hb-ribbon {
+    fill: #b9573b;
+}
+
+.hb-bow {
+    fill: #c9654a;
+    stroke: rgba(90, 40, 25, 0.25);
+    stroke-width: 0.8;
+}
+
+.hb-knot {
+    fill: #a14129;
+}
+
+.ck-wall {
+    fill: #f2e6d2;
+}
+
+.ck-inside {
+    fill: #6b4b3a;
+}
+
+.ck-trim {
+    fill: #cdb18c;
+}
+
+.ck-door {
+    fill: #6f8f7a;
+}
+
+.ck-knob {
+    fill: #e2c481;
+}
+
+.ck-glass {
+    fill: #bcd8e6;
+    stroke: #a98f6b;
+    stroke-width: 2;
+}
+
+.ck-mullion {
+    fill: none;
+    stroke: #fffaf0;
+    stroke-width: 1.6;
+}
+
+.ck-chimney {
+    fill: #8e5a48;
+}
+
+.ck-roof {
+    fill: #b95b4a;
+}
+
+.ck-eave {
+    fill: #8e3f33;
+}
+
+.ck-attic {
+    fill: #f6e9d2;
+    stroke: #8e3f33;
+    stroke-width: 2.5;
+}
+
+.ck-heart {
+    fill: #b95b4a;
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+.ch-body {
+    fill: #94643e;
+}
+
+.ch-inside {
+    fill: #2c1d14;
+}
+
+.ch-plank {
+    fill: none;
+    stroke: rgba(60, 35, 15, 0.45);
+    stroke-width: 1.5;
+}
+
+.ch-band {
+    fill: #c7a568;
+    stroke: rgba(80, 55, 20, 0.35);
+    stroke-width: 1;
+}
+
+.ch-lock {
+    fill: #d9bb78;
+    stroke: rgba(80, 55, 20, 0.4);
+}
+
+.ch-keyhole {
+    fill: #2c1d14;
+}
+
+.ch-lid {
+    fill: #a8744a;
+}
+
+.ch-rim {
+    fill: #c7a568;
+    stroke: rgba(80, 55, 20, 0.35);
+}
+
+.letter[data-paper-design="ruled"] {
+    padding-left: 44px;
+    background: linear-gradient(90deg, transparent 0 33px, rgba(214, 109, 109, 0.5) 33px 34.5px, transparent 34.5px), #fffef6;
+}
+
+.letter[data-paper-design="ruled"]::before {
+    border-color: transparent;
+}
+
+.letter[data-paper-design="ruled"] .letter-message {
+    min-height: 78px;
+    line-height: 26px;
+    background: repeating-linear-gradient(180deg, transparent 0 25px, rgba(104, 148, 196, 0.38) 25px 26px);
+}
+
+.letter[data-paper-design="watercolor"] {
+    background:
+        radial-gradient(circle at 10% 8%, rgba(244, 166, 185, 0.5), transparent 42%),
+        radial-gradient(circle at 94% 20%, rgba(160, 200, 235, 0.5), transparent 40%),
+        radial-gradient(circle at 68% 100%, rgba(250, 214, 150, 0.55), transparent 46%),
+        #fffdf9;
+}
+
+.letter[data-paper-design="watercolor"]::before {
+    border-color: rgba(150, 160, 195, 0.35);
+}
+
+.letter[data-paper-design="starry"] {
+    background: #27294d;
+    isolation: isolate;
+}
+
+.letter[data-paper-design="starry"]::before {
+    inset: 0;
+    z-index: 0;
+    border: 0;
+    background:
+        radial-gradient(circle at 14% 18%, #fff 0 1px, transparent 1.7px),
+        radial-gradient(circle at 72% 34%, rgba(255, 235, 180, 0.9) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 40% 80%, #fff 0 0.8px, transparent 1.5px),
+        linear-gradient(160deg, rgba(39, 41, 77, 0.82), rgba(65, 56, 107, 0.82));
+    background-size: 53px 47px, 71px 61px, 37px 43px, auto;
+    filter: blur(2px);
+}
+
+.letter[data-paper-design="starry"]::after {
+    position: absolute;
+    z-index: 2;
+    inset: 10px;
+    border: 1px solid rgba(230, 201, 135, 0.4);
+    content: "";
+    pointer-events: none;
+}
+
+.letter[data-paper-design="starry"] > :not(.letter-seal) {
+    position: relative;
+    z-index: 1;
+}
+
+.letter[data-paper-design="starry"] .letter-seal {
+    z-index: 1;
+}
+
+.letter[data-paper-design="starry"] .letter-greeting,
+.letter[data-paper-design="starry"] .letter-sender {
+    color: #f6ecd0;
+}
+
+.letter[data-paper-design="starry"] .letter-message {
+    color: #d8d5ea;
+}
+
+.letter[data-paper-design="starry"] .letter-signoff {
+    color: #aeaacb;
+}
+
+.letter[data-paper-design="starry"] .letter-seal {
+    color: #e6c987;
+}
+
+body[data-background="dusk"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.7), transparent 56%),
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px) 0 0 / 41px 37px,
+        linear-gradient(180deg, #e0d8f1 0%, #f5dfe6 55%, #fbe5cc 100%);
+}
+
+body[data-background="sky"] {
+    background:
+        radial-gradient(ellipse 90px 28px at 18% 16%, rgba(255, 255, 255, 0.95), transparent 70%),
+        radial-gradient(ellipse 120px 34px at 84% 30%, rgba(255, 255, 255, 0.9), transparent 70%),
+        radial-gradient(ellipse 100px 30px at 22% 80%, rgba(255, 255, 255, 0.9), transparent 70%),
+        radial-gradient(ellipse 130px 36px at 80% 92%, rgba(255, 255, 255, 0.95), transparent 70%),
+        linear-gradient(180deg, #cbe4f6, #ebf5fb);
+}
+
+body[data-background="picnic"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.88), transparent 58%),
+        repeating-linear-gradient(0deg, rgba(226, 124, 140, 0.2) 0 22px, transparent 22px 44px),
+        repeating-linear-gradient(90deg, rgba(226, 124, 140, 0.2) 0 22px, transparent 22px 44px),
+        #fffaf4;
+}
+
+.swatch-hatbox {
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ead0ba 50%, #b9573b 50%);
+}
+
+.swatch-cottage {
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%);
+    background: linear-gradient(180deg, #b95b4a 45%, #f2e6d2 45%);
+}
+
+.swatch-chest {
+    border-radius: 9px 9px 3px 3px;
+    background: linear-gradient(180deg, #a8744a 50%, #94643e 50%);
+    box-shadow: inset 0 0 0 2px rgba(199, 165, 104, 0.8);
+}
+
+.swatch-ruled {
+    background: repeating-linear-gradient(180deg, #fffef6 0 3px, #8fb2d6 3px 4px);
+}
+
+.swatch-watercolor {
+    background: radial-gradient(circle at 25% 25%, #f4a6b9, transparent 60%), radial-gradient(circle at 80% 80%, #a0c8eb, transparent 60%), #fffdf9;
+}
+
+.swatch-starry {
+    background: radial-gradient(circle at 30% 30%, #fff 0 1px, transparent 1.6px), linear-gradient(160deg, #27294d, #41386b);
+}
+
+.swatch-dusk {
+    background: linear-gradient(180deg, #e0d8f1, #fbe5cc);
+}
+
+.swatch-sky {
+    background: linear-gradient(180deg, #cbe4f6, #ebf5fb);
+}
+
+.swatch-picnic {
+    background: repeating-linear-gradient(0deg, rgba(226, 124, 140, 0.4) 0 3px, transparent 3px 6px), repeating-linear-gradient(90deg, rgba(226, 124, 140, 0.4) 0 3px, transparent 3px 6px), #fffaf4;
+}
+
+.swatch-cube {
+    background: linear-gradient(135deg, #35364d 50%, #c7a568 50%);
+}
+
+.swatch-default {
+    background: conic-gradient(#b9573b 0 25%, #f2e6d2 0 50%, #94643e 0 75%, #c7a568 0);
+}
+
+.gift-scene[data-box-color="midnight"] .hb-body,
+.gift-scene[data-box-color="midnight"] .ck-wall,
+.gift-scene[data-box-color="midnight"] .ch-body {
+    fill: #292b43;
+}
+
+.gift-scene[data-box-color="midnight"] .hb-band,
+.gift-scene[data-box-color="midnight"] .hb-ribbon,
+.gift-scene[data-box-color="midnight"] .hb-bow,
+.gift-scene[data-box-color="midnight"] .hb-knot,
+.gift-scene[data-box-color="midnight"] .ck-trim,
+.gift-scene[data-box-color="midnight"] .ck-knob,
+.gift-scene[data-box-color="midnight"] .ch-band,
+.gift-scene[data-box-color="midnight"] .ch-rim {
+    fill: #c7a568;
+}
+
+.gift-scene[data-box-color="midnight"] .hb-inside,
+.gift-scene[data-box-color="midnight"] .ck-inside,
+.gift-scene[data-box-color="midnight"] .ck-door,
+.gift-scene[data-box-color="midnight"] .ck-eave,
+.gift-scene[data-box-color="midnight"] .ch-inside,
+.gift-scene[data-box-color="midnight"] .ch-keyhole {
+    fill: #151729;
+}
+
+.gift-scene[data-box-color="midnight"] .hb-heart,
+.gift-scene[data-box-color="midnight"] .ck-attic {
+    fill: #eee8d8;
+}
+
+.gift-scene[data-box-color="midnight"] .hb-lid-side,
+.gift-scene[data-box-color="midnight"] .ck-chimney {
+    fill: #292b42;
+}
+
+.gift-scene[data-box-color="midnight"] .hb-lid-top,
+.gift-scene[data-box-color="midnight"] .ck-roof,
+.gift-scene[data-box-color="midnight"] .ch-lid {
+    fill: #35364d;
+}
+
+.gift-scene[data-box-color="midnight"] .ck-heart {
+    fill: #c7a568;
+}
+
+.gift-scene[data-box-color="midnight"] .ch-lock {
+    fill: #c7a568;
+}
+
+.gift-scene[data-box-color="rose"] .hb-body,
+.gift-scene[data-box-color="rose"] .ck-wall,
+.gift-scene[data-box-color="rose"] .ch-body {
+    fill: #a84c65;
+}
+
+.gift-scene[data-box-color="rose"] .hb-band,
+.gift-scene[data-box-color="rose"] .hb-ribbon,
+.gift-scene[data-box-color="rose"] .hb-bow,
+.gift-scene[data-box-color="rose"] .hb-knot,
+.gift-scene[data-box-color="rose"] .ck-trim,
+.gift-scene[data-box-color="rose"] .ck-knob,
+.gift-scene[data-box-color="rose"] .ch-band,
+.gift-scene[data-box-color="rose"] .ch-rim {
+    fill: #f0d7a8;
+}
+
+.gift-scene[data-box-color="rose"] .hb-inside,
+.gift-scene[data-box-color="rose"] .ck-inside,
+.gift-scene[data-box-color="rose"] .ck-door,
+.gift-scene[data-box-color="rose"] .ck-eave,
+.gift-scene[data-box-color="rose"] .ch-inside,
+.gift-scene[data-box-color="rose"] .ch-keyhole {
+    fill: #662b3c;
+}
+
+.gift-scene[data-box-color="rose"] .hb-heart,
+.gift-scene[data-box-color="rose"] .ck-attic {
+    fill: #fff3e5;
+}
+
+.gift-scene[data-box-color="rose"] .hb-lid-side,
+.gift-scene[data-box-color="rose"] .ck-chimney {
+    fill: #87384f;
+}
+
+.gift-scene[data-box-color="rose"] .hb-lid-top,
+.gift-scene[data-box-color="rose"] .ck-roof,
+.gift-scene[data-box-color="rose"] .ch-lid {
+    fill: #bd6277;
+}
+
+.gift-scene[data-box-color="rose"] .ck-heart,
+.gift-scene[data-box-color="rose"] .ch-lock {
+    fill: #f0d7a8;
+}
+
+.gift-scene[data-box-color="forest"] .hb-body,
+.gift-scene[data-box-color="forest"] .ck-wall,
+.gift-scene[data-box-color="forest"] .ch-body {
+    fill: #496c58;
+}
+
+.gift-scene[data-box-color="forest"] .hb-band,
+.gift-scene[data-box-color="forest"] .hb-ribbon,
+.gift-scene[data-box-color="forest"] .hb-bow,
+.gift-scene[data-box-color="forest"] .hb-knot,
+.gift-scene[data-box-color="forest"] .ck-trim,
+.gift-scene[data-box-color="forest"] .ck-knob,
+.gift-scene[data-box-color="forest"] .ch-band,
+.gift-scene[data-box-color="forest"] .ch-rim {
+    fill: #e2c481;
+}
+
+.gift-scene[data-box-color="forest"] .hb-inside,
+.gift-scene[data-box-color="forest"] .ck-inside,
+.gift-scene[data-box-color="forest"] .ck-door,
+.gift-scene[data-box-color="forest"] .ck-eave,
+.gift-scene[data-box-color="forest"] .ch-inside,
+.gift-scene[data-box-color="forest"] .ch-keyhole {
+    fill: #253b31;
+}
+
+.gift-scene[data-box-color="forest"] .hb-heart,
+.gift-scene[data-box-color="forest"] .ck-attic {
+    fill: #f6f0dc;
+}
+
+.gift-scene[data-box-color="forest"] .hb-lid-side,
+.gift-scene[data-box-color="forest"] .ck-chimney {
+    fill: #345241;
+}
+
+.gift-scene[data-box-color="forest"] .hb-lid-top,
+.gift-scene[data-box-color="forest"] .ck-roof,
+.gift-scene[data-box-color="forest"] .ch-lid {
+    fill: #62846b;
+}
+
+.gift-scene[data-box-color="forest"] .ck-heart,
+.gift-scene[data-box-color="forest"] .ch-lock {
+    fill: #e2c481;
+}
+
+/* ===== More box shapes (colors follow the Box color choice) ===== */
+.nb { fill: var(--s-body); } .nd { fill: var(--s-dark); } .nl { fill: var(--s-lid); } .na { fill: var(--s-acc); }
+.illustration-envelope { --s-body: #f3e3cf; --s-dark: #7a5a46; --s-lid: #e3c9a8; --s-acc: #b9573b; }
+.illustration-pouch { --s-body: #8fa8c4; --s-dark: #3f566f; --s-lid: #a9bfd8; --s-acc: #f0d7a8; }
+.illustration-cake { --s-body: #f5d5dc; --s-dark: #b8798a; --s-lid: #fbe8ec; --s-acc: #d9435f; }
+.gift-scene[data-box-color="midnight"] .illustration-new { --s-body: #292b43; --s-dark: #151729; --s-lid: #35364d; --s-acc: #c7a568; }
+.gift-scene[data-box-color="rose"] .illustration-new { --s-body: #a84c65; --s-dark: #662b3c; --s-lid: #bd6277; --s-acc: #f0d7a8; }
+.gift-scene[data-box-color="forest"] .illustration-new { --s-body: #496c58; --s-dark: #253b31; --s-lid: #62846b; --s-acc: #e2c481; }
+.gift-scene:is([data-box-design="envelope"], [data-box-design="pouch"], [data-box-design="cake"]) .illustration-cube { display: none; }
+.gift-scene[data-box-design="envelope"] .illustration-envelope,
+.gift-scene[data-box-design="pouch"] .illustration-pouch,
+.gift-scene[data-box-design="cake"] .illustration-cake { display: block; }
+.gift-scene[data-box-design="envelope"] .illustration-envelope .gift-lid { transform-origin: 50% 0%; }
+.gift-scene[data-box-design="envelope"].is-open .illustration-envelope .gift-lid { transform: rotate(180deg); }
+.gift-scene[data-box-design="envelope"] .letter { transform-origin: 50% 100%; transition-delay: 0ms; }
+.gift-scene[data-box-design="envelope"]:not(.is-open) .letter {
+    pointer-events: none;
+    transform: translate(-50%, 210px) scale(0.82, 0.25);
+}
+.gift-scene[data-box-design="envelope"].is-open .letter {
+    transform: translate(-50%, 0) scale(1) rotate(-1.2deg);
+    transition-delay: 600ms;
+}
+
+/* ===== More paper designs ===== */
+.letter[data-paper-design="kraft"] {
+    background:
+        radial-gradient(circle at 20% 25%, rgba(120, 85, 50, 0.12) 0 1px, transparent 1.6px) 0 0 / 19px 23px,
+        radial-gradient(circle at 70% 70%, rgba(120, 85, 50, 0.1) 0 1px, transparent 1.6px) 0 0 / 27px 21px,
+        #e6cfae;
+}
+.letter[data-paper-design="kraft"]::before { border: 1.5px dashed rgba(110, 75, 45, 0.55); }
+.letter[data-paper-design="kraft"] .letter-greeting,
+.letter[data-paper-design="kraft"] .letter-sender { color: #4a3522; }
+.letter[data-paper-design="kraft"] .letter-message { color: #5e4630; }
+.letter[data-paper-design="kraft"] .letter-signoff { color: #7d6247; }
+.letter[data-paper-design="kraft"] .letter-seal { color: #9a4b32; }
+
+.letter[data-paper-design="grid"] {
+    background:
+        linear-gradient(rgba(70, 150, 140, 0.2) 1px, transparent 1px) 0 0 / 16px 16px,
+        linear-gradient(90deg, rgba(70, 150, 140, 0.2) 1px, transparent 1px) 0 0 / 16px 16px,
+        #fbfffd;
+}
+.letter[data-paper-design="grid"]::before { border-color: rgba(70, 150, 140, 0.4); }
+
+.letter[data-paper-design="vintage"] { background: radial-gradient(ellipse at 50% 50%, #fbf1d9 55%, #e8d3a4 100%); }
+.letter[data-paper-design="vintage"]::before { border: 3px double rgba(139, 100, 52, 0.4); }
+.letter[data-paper-design="vintage"] .letter-greeting,
+.letter[data-paper-design="vintage"] .letter-sender { color: #4b3a26; }
+.letter[data-paper-design="vintage"] .letter-message { color: #66543c; }
+
+/* ===== More backgrounds ===== */
+body[data-background="mint"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.85), transparent 56%),
+        repeating-linear-gradient(45deg, rgba(90, 170, 140, 0.14) 0 14px, transparent 14px 28px),
+        #e7f5ef;
+}
+body[data-background="polka"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.85), transparent 56%),
+        radial-gradient(circle, rgba(244, 170, 140, 0.35) 0 7px, transparent 7.5px) 0 0 / 36px 36px,
+        radial-gradient(circle, rgba(244, 170, 140, 0.35) 0 7px, transparent 7.5px) 18px 18px / 36px 36px,
+        #fdebe0;
+}
+body[data-background="sunburst"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.8), transparent 52%),
+        repeating-conic-gradient(from 0deg at 50% 45%, rgba(255, 206, 90, 0.22) 0 8deg, transparent 8deg 16deg),
+        #fff7d6;
+}
+
+/* ===== Swatches ===== */
+.swatch-envelope { border-radius: 2px; background: linear-gradient(160deg, #e3c9a8 50%, #f3e3cf 50%); }
+.swatch-pouch { border-radius: 50% 50% 40% 40%; background: linear-gradient(180deg, #a9bfd8 30%, #8fa8c4 30%); }
+.swatch-cake { border: 0; border-radius: 0; clip-path: polygon(25% 0, 75% 0, 75% 45%, 100% 45%, 100% 100%, 0 100%, 0 45%, 25% 45%); background: linear-gradient(180deg, #fbe8ec 45%, #f5d5dc 45%); }
+.swatch-kraft { background: #e6cfae; box-shadow: inset 0 0 0 2px #e6cfae, inset 0 0 0 3px rgba(110, 75, 45, 0.6); }
+.swatch-grid { background: linear-gradient(rgba(70, 150, 140, 0.45) 1px, transparent 1px) 0 0 / 5px 5px, linear-gradient(90deg, rgba(70, 150, 140, 0.45) 1px, transparent 1px) 0 0 / 5px 5px, #fbfffd; }
+.swatch-vintage { background: radial-gradient(circle, #fbf1d9 40%, #e8d3a4 100%); }
+.swatch-mint { background: repeating-linear-gradient(45deg, rgba(90, 170, 140, 0.35) 0 2px, transparent 2px 5px), #e7f5ef; }
+.swatch-polka { background: radial-gradient(circle, rgba(244, 170, 140, 0.8) 1px, transparent 1.6px) 0 0 / 6px 6px, #fdebe0; }
+.swatch-sunburst { background: repeating-conic-gradient(rgba(255, 190, 60, 0.5) 0 15deg, transparent 15deg 30deg), #fff7d6; }
+
+/* ===== Romantic: heart box, ruby color, papers, backgrounds ===== */
+.illustration-heart { --s-body: #c9374f; --s-dark: #5e1424; --s-lid: #e04a63; --s-acc: #f7d9a0; }
+.gift-scene[data-box-design="heart"] .illustration-cube { display: none; }
+.gift-scene[data-box-design="heart"] .illustration-heart { display: block; }
+.gift-scene[data-box-color="ruby"] .illustration-new { --s-body: #b02a40; --s-dark: #5e1424; --s-lid: #cc4259; --s-acc: #f0d7a8; }
+.gift-scene[data-box-color="ruby"] .box-left,
+.gift-scene[data-box-color="ruby"] .lid-left {
+    fill: #b4273a;
+}
+.gift-scene[data-box-color="ruby"] .box-right,
+.gift-scene[data-box-color="ruby"] .box-bottom,
+.gift-scene[data-box-color="ruby"] .lid-right {
+    fill: #921a2a;
+}
+.gift-scene[data-box-color="ruby"] .box-inside {
+    fill: #6e1420;
+}
+.gift-scene[data-box-color="ruby"] .lid-top {
+    fill: #d82a41;
+    stroke: #921a2a;
+}
+.gift-scene[data-box-color="ruby"] .box-ribbon-left,
+.gift-scene[data-box-color="ruby"] .box-ribbon-right,
+.gift-scene[data-box-color="ruby"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="ruby"] .lid-ribbon-cross {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="ruby"] .hb-body,
+.gift-scene[data-box-color="ruby"] .ck-wall,
+.gift-scene[data-box-color="ruby"] .ch-body {
+    fill: #b4273a;
+}
+.gift-scene[data-box-color="ruby"] .hb-band,
+.gift-scene[data-box-color="ruby"] .hb-ribbon,
+.gift-scene[data-box-color="ruby"] .hb-bow,
+.gift-scene[data-box-color="ruby"] .hb-knot,
+.gift-scene[data-box-color="ruby"] .ck-trim,
+.gift-scene[data-box-color="ruby"] .ck-knob,
+.gift-scene[data-box-color="ruby"] .ch-band,
+.gift-scene[data-box-color="ruby"] .ch-rim {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="ruby"] .hb-inside,
+.gift-scene[data-box-color="ruby"] .ck-inside,
+.gift-scene[data-box-color="ruby"] .ck-door,
+.gift-scene[data-box-color="ruby"] .ck-eave,
+.gift-scene[data-box-color="ruby"] .ch-inside,
+.gift-scene[data-box-color="ruby"] .ch-keyhole {
+    fill: #6e1420;
+}
+.gift-scene[data-box-color="ruby"] .hb-heart,
+.gift-scene[data-box-color="ruby"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="ruby"] .hb-lid-side,
+.gift-scene[data-box-color="ruby"] .ck-chimney {
+    fill: #921a2a;
+}
+.gift-scene[data-box-color="ruby"] .hb-lid-top,
+.gift-scene[data-box-color="ruby"] .ck-roof,
+.gift-scene[data-box-color="ruby"] .ch-lid {
+    fill: #d82a41;
+}
+.gift-scene[data-box-color="ruby"] .ck-heart,
+.gift-scene[data-box-color="ruby"] .ch-lock {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="ruby"] .illustration-new { --s-body: #b4273a; --s-dark: #6e1420; --s-lid: #d82a41; --s-acc: #f0d7a8; }
+.letter[data-paper-design="loveletter"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 33C11 24 9 17 13 14c3-2 8-1 9 3 1-4 6-5 9-3 4 3 2 10-9 19z' fill='%23e8a0ae' fill-opacity='.32'/%3E%3C/svg%3E") 0 0 / 44px 44px, #fff6f7; }
+.letter[data-paper-design="loveletter"]::before { border-color: rgba(214, 100, 125, 0.4); }
+.letter[data-paper-design="loveletter"] .letter-greeting,
+.letter[data-paper-design="loveletter"] .letter-sender { color: #8e2f45; }
+.letter[data-paper-design="loveletter"] .letter-seal { color: #d9546e; }
+.letter[data-paper-design="rosegold"] { background: linear-gradient(135deg, #fde9e6, #f5c9c2 50%, #fbe3da); }
+.letter[data-paper-design="rosegold"]::before { border-color: rgba(183, 110, 121, 0.5); }
+.letter[data-paper-design="rosegold"] .letter-greeting,
+.letter[data-paper-design="rosegold"] .letter-sender { color: #7a3f4a; }
+.letter[data-paper-design="rosegold"] .letter-message { color: #8a5560; }
+.letter[data-paper-design="rosegold"] .letter-signoff { color: #a67680; }
+.letter[data-paper-design="rosegold"] .letter-seal { color: #b76e79; }
+.letter[data-paper-design="valentine"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 33C11 24 9 17 13 14c3-2 8-1 9 3 1-4 6-5 9-3 4 3 2 10-9 19z' fill='%23ffffff' fill-opacity='.09'/%3E%3C/svg%3E") 0 0 / 44px 44px, linear-gradient(160deg, #a02440, #6e1228); }
+.letter[data-paper-design="valentine"]::before { border-color: rgba(240, 215, 168, 0.5); }
+.letter[data-paper-design="valentine"] .letter-greeting,
+.letter[data-paper-design="valentine"] .letter-sender { color: #ffe9c9; }
+.letter[data-paper-design="valentine"] .letter-message { color: #f8d9dc; }
+.letter[data-paper-design="valentine"] .letter-signoff { color: #e8b4bc; }
+.letter[data-paper-design="valentine"] .letter-seal { color: #f0d7a8; }
+body[data-background="heartfield"] {
+    --hp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 33C11 24 9 17 13 14c3-2 8-1 9 3 1-4 6-5 9-3 4 3 2 10-9 19z' fill='%23e8758f' fill-opacity='.24'/%3E%3C/svg%3E");
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.88), transparent 58%),
+        var(--hp) 0 0 / 56px 56px,
+        var(--hp) 28px 28px / 56px 56px,
+        #fdecef;
+}
+body[data-background="bokeh"] {
+    background:
+        radial-gradient(circle 70px at 18% 22%, rgba(255, 255, 255, 0.7), transparent 70%),
+        radial-gradient(circle 110px at 82% 28%, rgba(255, 180, 200, 0.45), transparent 70%),
+        radial-gradient(circle 90px at 25% 78%, rgba(255, 200, 170, 0.45), transparent 70%),
+        radial-gradient(circle 130px at 78% 86%, rgba(255, 255, 255, 0.6), transparent 70%),
+        radial-gradient(circle 50px at 55% 12%, rgba(255, 150, 180, 0.35), transparent 70%),
+        linear-gradient(160deg, #f8d6df, #f1c4d4 60%, #e9bccf);
+}
+body[data-background="rosewater"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.75), transparent 56%),
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px) 0 0 / 43px 39px,
+        linear-gradient(135deg, #fbe0e4, #f3cfe0 50%, #dcd3f0);
+}
+
+body[data-background="starry"] {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(120, 105, 200, 0.35), transparent 56%),
+        linear-gradient(160deg, #1b1d3e, #2e2a5c 60%, #3d2f63);
+}
+
+body[data-background="starry"] .gift-scene::before {
+    background: radial-gradient(ellipse, rgba(140, 125, 220, 0.28), transparent 68%);
+}
+
+body[data-background="starry"] .eyebrow {
+    color: #d7bd85;
+}
+
+body[data-background="starry"] .status-message {
+    color: #e4dcc6;
+}
+
+body[data-background="starry"] .button-primary {
+    background: #e6c987;
+    color: #25274a;
+}
+
+body[data-background="starry"] .button-primary:hover {
+    background: #f0d7a0;
+}
+
+/* ===== Confetti designs ===== */
+.confetti-piece.is-glyph { width: auto; height: auto; background: none; color: var(--color); font-family: Arial, sans-serif; font-size: calc(var(--size) * 2.6); line-height: 1; }
+.gift-scene[data-confetti="bubbles"] .confetti-piece { width: calc(var(--size) * 2.4); height: calc(var(--size) * 2.4); border: 1.5px solid var(--color); border-radius: 50%; background: transparent; }
+.gift-scene[data-confetti="petals"] .confetti-piece { width: calc(var(--size) * 2.2); height: calc(var(--size) * 2.8); border-radius: 100% 0 100% 0; }
+
+/* ===== Swatches (romantic and confetti) ===== */
+.swatch-heart { border: 0; border-radius: 0; background: #e04a63; clip-path: path("M9,16C3,11 1,8 3.5,5.5C5.5,4 8,4.7 9,6.5C10,4.7 12.5,4 14.5,5.5C17,8 15,11 9,16Z"); }
+.swatch-ruby { background: linear-gradient(135deg, #b02a40 50%, #f0d7a8 50%); }
+.swatch-loveletter { background: radial-gradient(circle, #e8a0ae 1.5px, transparent 2.2px) 0 0 / 7px 7px, #fff6f7; }
+.swatch-rosegold { background: linear-gradient(135deg, #fde9e6, #f5c9c2 50%, #fbe3da); }
+.swatch-valentine { background: linear-gradient(160deg, #a02440, #6e1228); }
+.swatch-heartfield { background: radial-gradient(circle, #e8758f 1.5px, transparent 2.2px) 0 0 / 7px 7px, #fdecef; }
+.swatch-bokeh { background: radial-gradient(circle at 30% 30%, #fff 2px, transparent 4px), radial-gradient(circle at 70% 70%, #ffb4c8 3px, transparent 6px), #f1c4d4; }
+.swatch-rosewater { background: linear-gradient(135deg, #fbe0e4, #f3cfe0 50%, #dcd3f0); }
+.swatch-mixed { background: conic-gradient(#c9ad78 0 25%, #d8a8a0 0 50%, #b8c2ad 0 75%, #e7d8bd 0); }
+.swatch-stars, .swatch-sparkle, .swatch-hearts { display: grid; place-items: center; border: 0; background: none; font-size: 15px; line-height: 1; }
+.swatch-stars::before { content: "\2605\FE0E"; color: #e7c46a; }
+.swatch-sparkle::before { content: "\2726\FE0E"; color: #9aa5d8; }
+.swatch-hearts::before { content: "\2665\FE0E"; color: #e5677f; }
+.swatch-bubbles { border: 1.5px solid #8bbbd8; border-radius: 50%; background: none; }
+.swatch-petals { border: 0; border-radius: 100% 0 100% 0; background: #f2a7b8; }
+
+/* ===== More box colors ===== */
+.gift-scene[data-box-color="ocean"] .box-left,
+.gift-scene[data-box-color="ocean"] .lid-left {
+    fill: #2581c3;
+}
+.gift-scene[data-box-color="ocean"] .box-right,
+.gift-scene[data-box-color="ocean"] .box-bottom,
+.gift-scene[data-box-color="ocean"] .lid-right {
+    fill: #17669e;
+}
+.gift-scene[data-box-color="ocean"] .box-inside {
+    fill: #124d77;
+}
+.gift-scene[data-box-color="ocean"] .lid-top {
+    fill: #3197df;
+    stroke: #17669e;
+}
+.gift-scene[data-box-color="ocean"] .box-ribbon-left,
+.gift-scene[data-box-color="ocean"] .box-ribbon-right,
+.gift-scene[data-box-color="ocean"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="ocean"] .lid-ribbon-cross {
+    fill: #f3e3b0;
+}
+.gift-scene[data-box-color="ocean"] .hb-body,
+.gift-scene[data-box-color="ocean"] .ck-wall,
+.gift-scene[data-box-color="ocean"] .ch-body {
+    fill: #2581c3;
+}
+.gift-scene[data-box-color="ocean"] .hb-band,
+.gift-scene[data-box-color="ocean"] .hb-ribbon,
+.gift-scene[data-box-color="ocean"] .hb-bow,
+.gift-scene[data-box-color="ocean"] .hb-knot,
+.gift-scene[data-box-color="ocean"] .ck-trim,
+.gift-scene[data-box-color="ocean"] .ck-knob,
+.gift-scene[data-box-color="ocean"] .ch-band,
+.gift-scene[data-box-color="ocean"] .ch-rim {
+    fill: #f3e3b0;
+}
+.gift-scene[data-box-color="ocean"] .hb-inside,
+.gift-scene[data-box-color="ocean"] .ck-inside,
+.gift-scene[data-box-color="ocean"] .ck-door,
+.gift-scene[data-box-color="ocean"] .ck-eave,
+.gift-scene[data-box-color="ocean"] .ch-inside,
+.gift-scene[data-box-color="ocean"] .ch-keyhole {
+    fill: #124d77;
+}
+.gift-scene[data-box-color="ocean"] .hb-heart,
+.gift-scene[data-box-color="ocean"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="ocean"] .hb-lid-side,
+.gift-scene[data-box-color="ocean"] .ck-chimney {
+    fill: #17669e;
+}
+.gift-scene[data-box-color="ocean"] .hb-lid-top,
+.gift-scene[data-box-color="ocean"] .ck-roof,
+.gift-scene[data-box-color="ocean"] .ch-lid {
+    fill: #3197df;
+}
+.gift-scene[data-box-color="ocean"] .ck-heart,
+.gift-scene[data-box-color="ocean"] .ch-lock {
+    fill: #f3e3b0;
+}
+.gift-scene[data-box-color="ocean"] .illustration-new { --s-body: #2581c3; --s-dark: #124d77; --s-lid: #3197df; --s-acc: #f3e3b0; }
+.swatch-ocean { background: linear-gradient(135deg, #2581c3 50%, #f3e3b0 50%); }
+.gift-scene[data-box-color="royal"] .box-left,
+.gift-scene[data-box-color="royal"] .lid-left {
+    fill: #1a40bc;
+}
+.gift-scene[data-box-color="royal"] .box-right,
+.gift-scene[data-box-color="royal"] .box-bottom,
+.gift-scene[data-box-color="royal"] .lid-right {
+    fill: #0f2f9a;
+}
+.gift-scene[data-box-color="royal"] .box-inside {
+    fill: #0c2474;
+}
+.gift-scene[data-box-color="royal"] .lid-top {
+    fill: #1747e5;
+    stroke: #0f2f9a;
+}
+.gift-scene[data-box-color="royal"] .box-ribbon-left,
+.gift-scene[data-box-color="royal"] .box-ribbon-right,
+.gift-scene[data-box-color="royal"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="royal"] .lid-ribbon-cross {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="royal"] .hb-body,
+.gift-scene[data-box-color="royal"] .ck-wall,
+.gift-scene[data-box-color="royal"] .ch-body {
+    fill: #1a40bc;
+}
+.gift-scene[data-box-color="royal"] .hb-band,
+.gift-scene[data-box-color="royal"] .hb-ribbon,
+.gift-scene[data-box-color="royal"] .hb-bow,
+.gift-scene[data-box-color="royal"] .hb-knot,
+.gift-scene[data-box-color="royal"] .ck-trim,
+.gift-scene[data-box-color="royal"] .ck-knob,
+.gift-scene[data-box-color="royal"] .ch-band,
+.gift-scene[data-box-color="royal"] .ch-rim {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="royal"] .hb-inside,
+.gift-scene[data-box-color="royal"] .ck-inside,
+.gift-scene[data-box-color="royal"] .ck-door,
+.gift-scene[data-box-color="royal"] .ck-eave,
+.gift-scene[data-box-color="royal"] .ch-inside,
+.gift-scene[data-box-color="royal"] .ch-keyhole {
+    fill: #0c2474;
+}
+.gift-scene[data-box-color="royal"] .hb-heart,
+.gift-scene[data-box-color="royal"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="royal"] .hb-lid-side,
+.gift-scene[data-box-color="royal"] .ck-chimney {
+    fill: #0f2f9a;
+}
+.gift-scene[data-box-color="royal"] .hb-lid-top,
+.gift-scene[data-box-color="royal"] .ck-roof,
+.gift-scene[data-box-color="royal"] .ch-lid {
+    fill: #1747e5;
+}
+.gift-scene[data-box-color="royal"] .ck-heart,
+.gift-scene[data-box-color="royal"] .ch-lock {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="royal"] .illustration-new { --s-body: #1a40bc; --s-dark: #0c2474; --s-lid: #1747e5; --s-acc: #f0d7a8; }
+.swatch-royal { background: linear-gradient(135deg, #1a40bc 50%, #f0d7a8 50%); }
+.gift-scene[data-box-color="teal"] .box-left,
+.gift-scene[data-box-color="teal"] .lid-left {
+    fill: #1caca7;
+}
+.gift-scene[data-box-color="teal"] .box-right,
+.gift-scene[data-box-color="teal"] .box-bottom,
+.gift-scene[data-box-color="teal"] .lid-right {
+    fill: #118c88;
+}
+.gift-scene[data-box-color="teal"] .box-inside {
+    fill: #0d6966;
+}
+.gift-scene[data-box-color="teal"] .lid-top {
+    fill: #1ad1cb;
+    stroke: #118c88;
+}
+.gift-scene[data-box-color="teal"] .box-ribbon-left,
+.gift-scene[data-box-color="teal"] .box-ribbon-right,
+.gift-scene[data-box-color="teal"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="teal"] .lid-ribbon-cross {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="teal"] .hb-body,
+.gift-scene[data-box-color="teal"] .ck-wall,
+.gift-scene[data-box-color="teal"] .ch-body {
+    fill: #1caca7;
+}
+.gift-scene[data-box-color="teal"] .hb-band,
+.gift-scene[data-box-color="teal"] .hb-ribbon,
+.gift-scene[data-box-color="teal"] .hb-bow,
+.gift-scene[data-box-color="teal"] .hb-knot,
+.gift-scene[data-box-color="teal"] .ck-trim,
+.gift-scene[data-box-color="teal"] .ck-knob,
+.gift-scene[data-box-color="teal"] .ch-band,
+.gift-scene[data-box-color="teal"] .ch-rim {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="teal"] .hb-inside,
+.gift-scene[data-box-color="teal"] .ck-inside,
+.gift-scene[data-box-color="teal"] .ck-door,
+.gift-scene[data-box-color="teal"] .ck-eave,
+.gift-scene[data-box-color="teal"] .ch-inside,
+.gift-scene[data-box-color="teal"] .ch-keyhole {
+    fill: #0d6966;
+}
+.gift-scene[data-box-color="teal"] .hb-heart,
+.gift-scene[data-box-color="teal"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="teal"] .hb-lid-side,
+.gift-scene[data-box-color="teal"] .ck-chimney {
+    fill: #118c88;
+}
+.gift-scene[data-box-color="teal"] .hb-lid-top,
+.gift-scene[data-box-color="teal"] .ck-roof,
+.gift-scene[data-box-color="teal"] .ch-lid {
+    fill: #1ad1cb;
+}
+.gift-scene[data-box-color="teal"] .ck-heart,
+.gift-scene[data-box-color="teal"] .ch-lock {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="teal"] .illustration-new { --s-body: #1caca7; --s-dark: #0d6966; --s-lid: #1ad1cb; --s-acc: #f0d7a8; }
+.swatch-teal { background: linear-gradient(135deg, #1caca7 50%, #f0d7a8 50%); }
+.gift-scene[data-box-color="sage"] .box-left,
+.gift-scene[data-box-color="sage"] .lid-left {
+    fill: #70b989;
+}
+.gift-scene[data-box-color="sage"] .box-right,
+.gift-scene[data-box-color="sage"] .box-bottom,
+.gift-scene[data-box-color="sage"] .lid-right {
+    fill: #50af70;
+}
+.gift-scene[data-box-color="sage"] .box-inside {
+    fill: #459560;
+}
+.gift-scene[data-box-color="sage"] .lid-top {
+    fill: #85c79b;
+    stroke: #50af70;
+}
+.gift-scene[data-box-color="sage"] .box-ribbon-left,
+.gift-scene[data-box-color="sage"] .box-ribbon-right,
+.gift-scene[data-box-color="sage"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="sage"] .lid-ribbon-cross {
+    fill: #d9b36a;
+}
+.gift-scene[data-box-color="sage"] .hb-body,
+.gift-scene[data-box-color="sage"] .ck-wall,
+.gift-scene[data-box-color="sage"] .ch-body {
+    fill: #70b989;
+}
+.gift-scene[data-box-color="sage"] .hb-band,
+.gift-scene[data-box-color="sage"] .hb-ribbon,
+.gift-scene[data-box-color="sage"] .hb-bow,
+.gift-scene[data-box-color="sage"] .hb-knot,
+.gift-scene[data-box-color="sage"] .ck-trim,
+.gift-scene[data-box-color="sage"] .ck-knob,
+.gift-scene[data-box-color="sage"] .ch-band,
+.gift-scene[data-box-color="sage"] .ch-rim {
+    fill: #d9b36a;
+}
+.gift-scene[data-box-color="sage"] .hb-inside,
+.gift-scene[data-box-color="sage"] .ck-inside,
+.gift-scene[data-box-color="sage"] .ck-door,
+.gift-scene[data-box-color="sage"] .ck-eave,
+.gift-scene[data-box-color="sage"] .ch-inside,
+.gift-scene[data-box-color="sage"] .ch-keyhole {
+    fill: #459560;
+}
+.gift-scene[data-box-color="sage"] .hb-heart,
+.gift-scene[data-box-color="sage"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="sage"] .hb-lid-side,
+.gift-scene[data-box-color="sage"] .ck-chimney {
+    fill: #50af70;
+}
+.gift-scene[data-box-color="sage"] .hb-lid-top,
+.gift-scene[data-box-color="sage"] .ck-roof,
+.gift-scene[data-box-color="sage"] .ch-lid {
+    fill: #85c79b;
+}
+.gift-scene[data-box-color="sage"] .ck-heart,
+.gift-scene[data-box-color="sage"] .ch-lock {
+    fill: #d9b36a;
+}
+.gift-scene[data-box-color="sage"] .illustration-new { --s-body: #70b989; --s-dark: #459560; --s-lid: #85c79b; --s-acc: #d9b36a; }
+.swatch-sage { background: linear-gradient(135deg, #70b989 50%, #d9b36a 50%); }
+.gift-scene[data-box-color="lavender"] .box-left,
+.gift-scene[data-box-color="lavender"] .lid-left {
+    fill: #7f51cf;
+}
+.gift-scene[data-box-color="lavender"] .box-right,
+.gift-scene[data-box-color="lavender"] .box-bottom,
+.gift-scene[data-box-color="lavender"] .lid-right {
+    fill: #662ec6;
+}
+.gift-scene[data-box-color="lavender"] .box-inside {
+    fill: #5628a6;
+}
+.gift-scene[data-box-color="lavender"] .lid-top {
+    fill: #9369db;
+    stroke: #662ec6;
+}
+.gift-scene[data-box-color="lavender"] .box-ribbon-left,
+.gift-scene[data-box-color="lavender"] .box-ribbon-right,
+.gift-scene[data-box-color="lavender"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="lavender"] .lid-ribbon-cross {
+    fill: #f6e7b8;
+}
+.gift-scene[data-box-color="lavender"] .hb-body,
+.gift-scene[data-box-color="lavender"] .ck-wall,
+.gift-scene[data-box-color="lavender"] .ch-body {
+    fill: #7f51cf;
+}
+.gift-scene[data-box-color="lavender"] .hb-band,
+.gift-scene[data-box-color="lavender"] .hb-ribbon,
+.gift-scene[data-box-color="lavender"] .hb-bow,
+.gift-scene[data-box-color="lavender"] .hb-knot,
+.gift-scene[data-box-color="lavender"] .ck-trim,
+.gift-scene[data-box-color="lavender"] .ck-knob,
+.gift-scene[data-box-color="lavender"] .ch-band,
+.gift-scene[data-box-color="lavender"] .ch-rim {
+    fill: #f6e7b8;
+}
+.gift-scene[data-box-color="lavender"] .hb-inside,
+.gift-scene[data-box-color="lavender"] .ck-inside,
+.gift-scene[data-box-color="lavender"] .ck-door,
+.gift-scene[data-box-color="lavender"] .ck-eave,
+.gift-scene[data-box-color="lavender"] .ch-inside,
+.gift-scene[data-box-color="lavender"] .ch-keyhole {
+    fill: #5628a6;
+}
+.gift-scene[data-box-color="lavender"] .hb-heart,
+.gift-scene[data-box-color="lavender"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="lavender"] .hb-lid-side,
+.gift-scene[data-box-color="lavender"] .ck-chimney {
+    fill: #662ec6;
+}
+.gift-scene[data-box-color="lavender"] .hb-lid-top,
+.gift-scene[data-box-color="lavender"] .ck-roof,
+.gift-scene[data-box-color="lavender"] .ch-lid {
+    fill: #9369db;
+}
+.gift-scene[data-box-color="lavender"] .ck-heart,
+.gift-scene[data-box-color="lavender"] .ch-lock {
+    fill: #f6e7b8;
+}
+.gift-scene[data-box-color="lavender"] .illustration-new { --s-body: #7f51cf; --s-dark: #5628a6; --s-lid: #9369db; --s-acc: #f6e7b8; }
+.swatch-lavender { background: linear-gradient(135deg, #7f51cf 50%, #f6e7b8 50%); }
+.gift-scene[data-box-color="plum"] .box-left,
+.gift-scene[data-box-color="plum"] .lid-left {
+    fill: #8a359b;
+}
+.gift-scene[data-box-color="plum"] .box-right,
+.gift-scene[data-box-color="plum"] .box-bottom,
+.gift-scene[data-box-color="plum"] .lid-right {
+    fill: #6e267d;
+}
+.gift-scene[data-box-color="plum"] .box-inside {
+    fill: #531d5e;
+}
+.gift-scene[data-box-color="plum"] .lid-top {
+    fill: #a539bb;
+    stroke: #6e267d;
+}
+.gift-scene[data-box-color="plum"] .box-ribbon-left,
+.gift-scene[data-box-color="plum"] .box-ribbon-right,
+.gift-scene[data-box-color="plum"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="plum"] .lid-ribbon-cross {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="plum"] .hb-body,
+.gift-scene[data-box-color="plum"] .ck-wall,
+.gift-scene[data-box-color="plum"] .ch-body {
+    fill: #8a359b;
+}
+.gift-scene[data-box-color="plum"] .hb-band,
+.gift-scene[data-box-color="plum"] .hb-ribbon,
+.gift-scene[data-box-color="plum"] .hb-bow,
+.gift-scene[data-box-color="plum"] .hb-knot,
+.gift-scene[data-box-color="plum"] .ck-trim,
+.gift-scene[data-box-color="plum"] .ck-knob,
+.gift-scene[data-box-color="plum"] .ch-band,
+.gift-scene[data-box-color="plum"] .ch-rim {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="plum"] .hb-inside,
+.gift-scene[data-box-color="plum"] .ck-inside,
+.gift-scene[data-box-color="plum"] .ck-door,
+.gift-scene[data-box-color="plum"] .ck-eave,
+.gift-scene[data-box-color="plum"] .ch-inside,
+.gift-scene[data-box-color="plum"] .ch-keyhole {
+    fill: #531d5e;
+}
+.gift-scene[data-box-color="plum"] .hb-heart,
+.gift-scene[data-box-color="plum"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="plum"] .hb-lid-side,
+.gift-scene[data-box-color="plum"] .ck-chimney {
+    fill: #6e267d;
+}
+.gift-scene[data-box-color="plum"] .hb-lid-top,
+.gift-scene[data-box-color="plum"] .ck-roof,
+.gift-scene[data-box-color="plum"] .ch-lid {
+    fill: #a539bb;
+}
+.gift-scene[data-box-color="plum"] .ck-heart,
+.gift-scene[data-box-color="plum"] .ch-lock {
+    fill: #f0d7a8;
+}
+.gift-scene[data-box-color="plum"] .illustration-new { --s-body: #8a359b; --s-dark: #531d5e; --s-lid: #a539bb; --s-acc: #f0d7a8; }
+.swatch-plum { background: linear-gradient(135deg, #8a359b 50%, #f0d7a8 50%); }
+.gift-scene[data-box-color="sakura"] .box-left,
+.gift-scene[data-box-color="sakura"] .lid-left {
+    fill: #d5839c;
+}
+.gift-scene[data-box-color="sakura"] .box-right,
+.gift-scene[data-box-color="sakura"] .box-bottom,
+.gift-scene[data-box-color="sakura"] .lid-right {
+    fill: #d16686;
+}
+.gift-scene[data-box-color="sakura"] .box-inside {
+    fill: #c95175;
+}
+.gift-scene[data-box-color="sakura"] .lid-top {
+    fill: #de94ab;
+    stroke: #d16686;
+}
+.gift-scene[data-box-color="sakura"] .box-ribbon-left,
+.gift-scene[data-box-color="sakura"] .box-ribbon-right,
+.gift-scene[data-box-color="sakura"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="sakura"] .lid-ribbon-cross {
+    fill: #c44a6c;
+}
+.gift-scene[data-box-color="sakura"] .hb-body,
+.gift-scene[data-box-color="sakura"] .ck-wall,
+.gift-scene[data-box-color="sakura"] .ch-body {
+    fill: #d5839c;
+}
+.gift-scene[data-box-color="sakura"] .hb-band,
+.gift-scene[data-box-color="sakura"] .hb-ribbon,
+.gift-scene[data-box-color="sakura"] .hb-bow,
+.gift-scene[data-box-color="sakura"] .hb-knot,
+.gift-scene[data-box-color="sakura"] .ck-trim,
+.gift-scene[data-box-color="sakura"] .ck-knob,
+.gift-scene[data-box-color="sakura"] .ch-band,
+.gift-scene[data-box-color="sakura"] .ch-rim {
+    fill: #c44a6c;
+}
+.gift-scene[data-box-color="sakura"] .hb-inside,
+.gift-scene[data-box-color="sakura"] .ck-inside,
+.gift-scene[data-box-color="sakura"] .ck-door,
+.gift-scene[data-box-color="sakura"] .ck-eave,
+.gift-scene[data-box-color="sakura"] .ch-inside,
+.gift-scene[data-box-color="sakura"] .ch-keyhole {
+    fill: #c95175;
+}
+.gift-scene[data-box-color="sakura"] .hb-heart,
+.gift-scene[data-box-color="sakura"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="sakura"] .hb-lid-side,
+.gift-scene[data-box-color="sakura"] .ck-chimney {
+    fill: #d16686;
+}
+.gift-scene[data-box-color="sakura"] .hb-lid-top,
+.gift-scene[data-box-color="sakura"] .ck-roof,
+.gift-scene[data-box-color="sakura"] .ch-lid {
+    fill: #de94ab;
+}
+.gift-scene[data-box-color="sakura"] .ck-heart,
+.gift-scene[data-box-color="sakura"] .ch-lock {
+    fill: #c44a6c;
+}
+.gift-scene[data-box-color="sakura"] .illustration-new { --s-body: #d5839c; --s-dark: #c95175; --s-lid: #de94ab; --s-acc: #c44a6c; }
+.swatch-sakura { background: linear-gradient(135deg, #d5839c 50%, #c44a6c 50%); }
+.gift-scene[data-box-color="coral"] .box-left,
+.gift-scene[data-box-color="coral"] .lid-left {
+    fill: #ea4a22;
+}
+.gift-scene[data-box-color="coral"] .box-right,
+.gift-scene[data-box-color="coral"] .box-bottom,
+.gift-scene[data-box-color="coral"] .lid-right {
+    fill: #cc3610;
+}
+.gift-scene[data-box-color="coral"] .box-inside {
+    fill: #a52c0d;
+}
+.gift-scene[data-box-color="coral"] .lid-top {
+    fill: #f06643;
+    stroke: #cc3610;
+}
+.gift-scene[data-box-color="coral"] .box-ribbon-left,
+.gift-scene[data-box-color="coral"] .box-ribbon-right,
+.gift-scene[data-box-color="coral"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="coral"] .lid-ribbon-cross {
+    fill: #fff0d6;
+}
+.gift-scene[data-box-color="coral"] .hb-body,
+.gift-scene[data-box-color="coral"] .ck-wall,
+.gift-scene[data-box-color="coral"] .ch-body {
+    fill: #ea4a22;
+}
+.gift-scene[data-box-color="coral"] .hb-band,
+.gift-scene[data-box-color="coral"] .hb-ribbon,
+.gift-scene[data-box-color="coral"] .hb-bow,
+.gift-scene[data-box-color="coral"] .hb-knot,
+.gift-scene[data-box-color="coral"] .ck-trim,
+.gift-scene[data-box-color="coral"] .ck-knob,
+.gift-scene[data-box-color="coral"] .ch-band,
+.gift-scene[data-box-color="coral"] .ch-rim {
+    fill: #fff0d6;
+}
+.gift-scene[data-box-color="coral"] .hb-inside,
+.gift-scene[data-box-color="coral"] .ck-inside,
+.gift-scene[data-box-color="coral"] .ck-door,
+.gift-scene[data-box-color="coral"] .ck-eave,
+.gift-scene[data-box-color="coral"] .ch-inside,
+.gift-scene[data-box-color="coral"] .ch-keyhole {
+    fill: #a52c0d;
+}
+.gift-scene[data-box-color="coral"] .hb-heart,
+.gift-scene[data-box-color="coral"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="coral"] .hb-lid-side,
+.gift-scene[data-box-color="coral"] .ck-chimney {
+    fill: #cc3610;
+}
+.gift-scene[data-box-color="coral"] .hb-lid-top,
+.gift-scene[data-box-color="coral"] .ck-roof,
+.gift-scene[data-box-color="coral"] .ch-lid {
+    fill: #f06643;
+}
+.gift-scene[data-box-color="coral"] .ck-heart,
+.gift-scene[data-box-color="coral"] .ch-lock {
+    fill: #fff0d6;
+}
+.gift-scene[data-box-color="coral"] .illustration-new { --s-body: #ea4a22; --s-dark: #a52c0d; --s-lid: #f06643; --s-acc: #fff0d6; }
+.swatch-coral { background: linear-gradient(135deg, #ea4a22 50%, #fff0d6 50%); }
+.gift-scene[data-box-color="sunshine"] .box-left,
+.gift-scene[data-box-color="sunshine"] .lid-left {
+    fill: #eeb632;
+}
+.gift-scene[data-box-color="sunshine"] .box-right,
+.gift-scene[data-box-color="sunshine"] .box-bottom,
+.gift-scene[data-box-color="sunshine"] .lid-right {
+    fill: #e2a412;
+}
+.gift-scene[data-box-color="sunshine"] .box-inside {
+    fill: #be8a0f;
+}
+.gift-scene[data-box-color="sunshine"] .lid-top {
+    fill: #f1c253;
+    stroke: #e2a412;
+}
+.gift-scene[data-box-color="sunshine"] .box-ribbon-left,
+.gift-scene[data-box-color="sunshine"] .box-ribbon-right,
+.gift-scene[data-box-color="sunshine"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="sunshine"] .lid-ribbon-cross {
+    fill: #b8431f;
+}
+.gift-scene[data-box-color="sunshine"] .hb-body,
+.gift-scene[data-box-color="sunshine"] .ck-wall,
+.gift-scene[data-box-color="sunshine"] .ch-body {
+    fill: #eeb632;
+}
+.gift-scene[data-box-color="sunshine"] .hb-band,
+.gift-scene[data-box-color="sunshine"] .hb-ribbon,
+.gift-scene[data-box-color="sunshine"] .hb-bow,
+.gift-scene[data-box-color="sunshine"] .hb-knot,
+.gift-scene[data-box-color="sunshine"] .ck-trim,
+.gift-scene[data-box-color="sunshine"] .ck-knob,
+.gift-scene[data-box-color="sunshine"] .ch-band,
+.gift-scene[data-box-color="sunshine"] .ch-rim {
+    fill: #b8431f;
+}
+.gift-scene[data-box-color="sunshine"] .hb-inside,
+.gift-scene[data-box-color="sunshine"] .ck-inside,
+.gift-scene[data-box-color="sunshine"] .ck-door,
+.gift-scene[data-box-color="sunshine"] .ck-eave,
+.gift-scene[data-box-color="sunshine"] .ch-inside,
+.gift-scene[data-box-color="sunshine"] .ch-keyhole {
+    fill: #be8a0f;
+}
+.gift-scene[data-box-color="sunshine"] .hb-heart,
+.gift-scene[data-box-color="sunshine"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="sunshine"] .hb-lid-side,
+.gift-scene[data-box-color="sunshine"] .ck-chimney {
+    fill: #e2a412;
+}
+.gift-scene[data-box-color="sunshine"] .hb-lid-top,
+.gift-scene[data-box-color="sunshine"] .ck-roof,
+.gift-scene[data-box-color="sunshine"] .ch-lid {
+    fill: #f1c253;
+}
+.gift-scene[data-box-color="sunshine"] .ck-heart,
+.gift-scene[data-box-color="sunshine"] .ch-lock {
+    fill: #b8431f;
+}
+.gift-scene[data-box-color="sunshine"] .illustration-new { --s-body: #eeb632; --s-dark: #be8a0f; --s-lid: #f1c253; --s-acc: #b8431f; }
+.swatch-sunshine { background: linear-gradient(135deg, #eeb632 50%, #b8431f 50%); }
+.gift-scene[data-box-color="gold"] .box-left,
+.gift-scene[data-box-color="gold"] .lid-left {
+    fill: #c39925;
+}
+.gift-scene[data-box-color="gold"] .box-right,
+.gift-scene[data-box-color="gold"] .box-bottom,
+.gift-scene[data-box-color="gold"] .lid-right {
+    fill: #9e7a17;
+}
+.gift-scene[data-box-color="gold"] .box-inside {
+    fill: #775c12;
+}
+.gift-scene[data-box-color="gold"] .lid-top {
+    fill: #dfb131;
+    stroke: #9e7a17;
+}
+.gift-scene[data-box-color="gold"] .box-ribbon-left,
+.gift-scene[data-box-color="gold"] .box-ribbon-right,
+.gift-scene[data-box-color="gold"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="gold"] .lid-ribbon-cross {
+    fill: #7a1f30;
+}
+.gift-scene[data-box-color="gold"] .hb-body,
+.gift-scene[data-box-color="gold"] .ck-wall,
+.gift-scene[data-box-color="gold"] .ch-body {
+    fill: #c39925;
+}
+.gift-scene[data-box-color="gold"] .hb-band,
+.gift-scene[data-box-color="gold"] .hb-ribbon,
+.gift-scene[data-box-color="gold"] .hb-bow,
+.gift-scene[data-box-color="gold"] .hb-knot,
+.gift-scene[data-box-color="gold"] .ck-trim,
+.gift-scene[data-box-color="gold"] .ck-knob,
+.gift-scene[data-box-color="gold"] .ch-band,
+.gift-scene[data-box-color="gold"] .ch-rim {
+    fill: #7a1f30;
+}
+.gift-scene[data-box-color="gold"] .hb-inside,
+.gift-scene[data-box-color="gold"] .ck-inside,
+.gift-scene[data-box-color="gold"] .ck-door,
+.gift-scene[data-box-color="gold"] .ck-eave,
+.gift-scene[data-box-color="gold"] .ch-inside,
+.gift-scene[data-box-color="gold"] .ch-keyhole {
+    fill: #775c12;
+}
+.gift-scene[data-box-color="gold"] .hb-heart,
+.gift-scene[data-box-color="gold"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="gold"] .hb-lid-side,
+.gift-scene[data-box-color="gold"] .ck-chimney {
+    fill: #9e7a17;
+}
+.gift-scene[data-box-color="gold"] .hb-lid-top,
+.gift-scene[data-box-color="gold"] .ck-roof,
+.gift-scene[data-box-color="gold"] .ch-lid {
+    fill: #dfb131;
+}
+.gift-scene[data-box-color="gold"] .ck-heart,
+.gift-scene[data-box-color="gold"] .ch-lock {
+    fill: #7a1f30;
+}
+.gift-scene[data-box-color="gold"] .illustration-new { --s-body: #c39925; --s-dark: #775c12; --s-lid: #dfb131; --s-acc: #7a1f30; }
+.swatch-gold { background: linear-gradient(135deg, #c39925 50%, #7a1f30 50%); }
+.gift-scene[data-box-color="charcoal"] .box-left,
+.gift-scene[data-box-color="charcoal"] .lid-left {
+    fill: #5b5f68;
+}
+.gift-scene[data-box-color="charcoal"] .box-right,
+.gift-scene[data-box-color="charcoal"] .box-bottom,
+.gift-scene[data-box-color="charcoal"] .lid-right {
+    fill: #474b52;
+}
+.gift-scene[data-box-color="charcoal"] .box-inside {
+    fill: #36393e;
+}
+.gift-scene[data-box-color="charcoal"] .lid-top {
+    fill: #6a707b;
+    stroke: #474b52;
+}
+.gift-scene[data-box-color="charcoal"] .box-ribbon-left,
+.gift-scene[data-box-color="charcoal"] .box-ribbon-right,
+.gift-scene[data-box-color="charcoal"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="charcoal"] .lid-ribbon-cross {
+    fill: #e8c27a;
+}
+.gift-scene[data-box-color="charcoal"] .hb-body,
+.gift-scene[data-box-color="charcoal"] .ck-wall,
+.gift-scene[data-box-color="charcoal"] .ch-body {
+    fill: #5b5f68;
+}
+.gift-scene[data-box-color="charcoal"] .hb-band,
+.gift-scene[data-box-color="charcoal"] .hb-ribbon,
+.gift-scene[data-box-color="charcoal"] .hb-bow,
+.gift-scene[data-box-color="charcoal"] .hb-knot,
+.gift-scene[data-box-color="charcoal"] .ck-trim,
+.gift-scene[data-box-color="charcoal"] .ck-knob,
+.gift-scene[data-box-color="charcoal"] .ch-band,
+.gift-scene[data-box-color="charcoal"] .ch-rim {
+    fill: #e8c27a;
+}
+.gift-scene[data-box-color="charcoal"] .hb-inside,
+.gift-scene[data-box-color="charcoal"] .ck-inside,
+.gift-scene[data-box-color="charcoal"] .ck-door,
+.gift-scene[data-box-color="charcoal"] .ck-eave,
+.gift-scene[data-box-color="charcoal"] .ch-inside,
+.gift-scene[data-box-color="charcoal"] .ch-keyhole {
+    fill: #36393e;
+}
+.gift-scene[data-box-color="charcoal"] .hb-heart,
+.gift-scene[data-box-color="charcoal"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="charcoal"] .hb-lid-side,
+.gift-scene[data-box-color="charcoal"] .ck-chimney {
+    fill: #474b52;
+}
+.gift-scene[data-box-color="charcoal"] .hb-lid-top,
+.gift-scene[data-box-color="charcoal"] .ck-roof,
+.gift-scene[data-box-color="charcoal"] .ch-lid {
+    fill: #6a707b;
+}
+.gift-scene[data-box-color="charcoal"] .ck-heart,
+.gift-scene[data-box-color="charcoal"] .ch-lock {
+    fill: #e8c27a;
+}
+.gift-scene[data-box-color="charcoal"] .illustration-new { --s-body: #5b5f68; --s-dark: #36393e; --s-lid: #6a707b; --s-acc: #e8c27a; }
+.swatch-charcoal { background: linear-gradient(135deg, #5b5f68 50%, #e8c27a 50%); }
+.gift-scene[data-box-color="snow"] .box-left,
+.gift-scene[data-box-color="snow"] .lid-left {
+    fill: #b1b4b9;
+}
+.gift-scene[data-box-color="snow"] .box-right,
+.gift-scene[data-box-color="snow"] .box-bottom,
+.gift-scene[data-box-color="snow"] .lid-right {
+    fill: #a1a5ac;
+}
+.gift-scene[data-box-color="snow"] .box-inside {
+    fill: #9399a0;
+}
+.gift-scene[data-box-color="snow"] .lid-top {
+    fill: #bdc0c5;
+    stroke: #a1a5ac;
+}
+.gift-scene[data-box-color="snow"] .box-ribbon-left,
+.gift-scene[data-box-color="snow"] .box-ribbon-right,
+.gift-scene[data-box-color="snow"] .lid-ribbon-vertical,
+.gift-scene[data-box-color="snow"] .lid-ribbon-cross {
+    fill: #d99aa5;
+}
+.gift-scene[data-box-color="snow"] .hb-body,
+.gift-scene[data-box-color="snow"] .ck-wall,
+.gift-scene[data-box-color="snow"] .ch-body {
+    fill: #b1b4b9;
+}
+.gift-scene[data-box-color="snow"] .hb-band,
+.gift-scene[data-box-color="snow"] .hb-ribbon,
+.gift-scene[data-box-color="snow"] .hb-bow,
+.gift-scene[data-box-color="snow"] .hb-knot,
+.gift-scene[data-box-color="snow"] .ck-trim,
+.gift-scene[data-box-color="snow"] .ck-knob,
+.gift-scene[data-box-color="snow"] .ch-band,
+.gift-scene[data-box-color="snow"] .ch-rim {
+    fill: #d99aa5;
+}
+.gift-scene[data-box-color="snow"] .hb-inside,
+.gift-scene[data-box-color="snow"] .ck-inside,
+.gift-scene[data-box-color="snow"] .ck-door,
+.gift-scene[data-box-color="snow"] .ck-eave,
+.gift-scene[data-box-color="snow"] .ch-inside,
+.gift-scene[data-box-color="snow"] .ch-keyhole {
+    fill: #9399a0;
+}
+.gift-scene[data-box-color="snow"] .hb-heart,
+.gift-scene[data-box-color="snow"] .ck-attic {
+    fill: #fff3e5;
+}
+.gift-scene[data-box-color="snow"] .hb-lid-side,
+.gift-scene[data-box-color="snow"] .ck-chimney {
+    fill: #a1a5ac;
+}
+.gift-scene[data-box-color="snow"] .hb-lid-top,
+.gift-scene[data-box-color="snow"] .ck-roof,
+.gift-scene[data-box-color="snow"] .ch-lid {
+    fill: #bdc0c5;
+}
+.gift-scene[data-box-color="snow"] .ck-heart,
+.gift-scene[data-box-color="snow"] .ch-lock {
+    fill: #d99aa5;
+}
+.gift-scene[data-box-color="snow"] .illustration-new { --s-body: #b1b4b9; --s-dark: #9399a0; --s-lid: #bdc0c5; --s-acc: #d99aa5; }
+.swatch-snow { background: linear-gradient(135deg, #b1b4b9 50%, #d99aa5 50%); }
+
+.design-choices.color-dots { display: flex; flex-wrap: wrap; gap: 8px; }
+.color-dots .design-choice { position: relative; width: 36px; min-height: 36px; justify-content: center; padding: 0; border-radius: 50%; }
+.color-dots .design-choice > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.color-dots .design-swatch { width: 24px; height: 24px; flex-basis: 24px; border-radius: 50%; }

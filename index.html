@@ -9,7 +9,7 @@
 </head>
 <body>
     <main class="experience">
-        <p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+        <p class="eyebrow">A LITTLE <button class="eyebrow-trigger" id="design-button" type="button" aria-label="Customize the gift design">SOMETHING</button>, JUST FOR YOU</p>
 
         <section class="gift-scene" aria-label="An animated gift and a personal letter">
             <div class="confetti" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
             </article>
 
             <button class="gift-button" id="gift-button" type="button" aria-label="Open the gift">
-                <svg class="gift-illustration" viewBox="0 0 260 230" aria-hidden="true">
+                <svg class="gift-illustration illustration-cube" viewBox="0 0 260 230" aria-hidden="true">
                     <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
                     <g class="gift-box">
                         <polygon class="box-left" points="32,83 130,128 130,211 32,166"></polygon>
@@ -42,6 +42,136 @@
                         <polygon class="lid-ribbon-cross" points="32,66 130,111 228,66 228,75 130,120 32,75"></polygon>
                     </g>
                 </svg>
+                <svg class="gift-illustration illustration-alt illustration-hatbox" viewBox="0 0 260 230" aria-hidden="true">
+                    <defs><linearGradient id="hbShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".24"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <path class="hb-body" d="M55,95V185A75,18 0 0 0 205,185V95Z"/>
+                        <path class="hb-band" d="M55,142V160A75,18 0 0 0 205,160V142A75,18 0 0 1 55,142Z"/>
+                        <path d="M55,95V185A75,18 0 0 0 205,185V95Z" fill="url(#hbShade)"/>
+                        <ellipse class="hb-inside" cx="130" cy="95" rx="75" ry="18"/>
+                        <text class="hb-heart" x="130" y="140" text-anchor="middle">♡</text>
+                    </g>
+                    <g class="gift-lid">
+                        <path class="hb-lid-side" d="M50,70V98A80,19 0 0 0 210,98V70Z"/>
+                        <path d="M50,70V98A80,19 0 0 0 210,98V70Z" fill="url(#hbShade)"/>
+                        <ellipse class="hb-lid-top" cx="130" cy="70" rx="80" ry="19"/>
+                        <rect class="hb-ribbon" x="122" y="51" width="16" height="66"/>
+                        <ellipse class="hb-bow" cx="110" cy="60" rx="18" ry="9" transform="rotate(-22 110 60)"/>
+                        <ellipse class="hb-bow" cx="150" cy="60" rx="18" ry="9" transform="rotate(22 150 60)"/>
+                        <circle class="hb-knot" cx="130" cy="64" r="6.5"/>
+                    </g>
+                </svg>
+                <svg class="gift-illustration illustration-alt illustration-cottage" viewBox="0 0 260 230" aria-hidden="true">
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <rect class="ck-wall" x="62" y="104" width="136" height="93" rx="3"/>
+                        <rect class="ck-inside" x="62" y="104" width="136" height="9"/>
+                        <rect class="ck-trim" x="62" y="190" width="136" height="7" rx="2"/>
+                        <path class="ck-door" d="M114,190V162a16,16 0 0 1 32,0V190Z"/>
+                        <circle class="ck-knob" cx="140" cy="177" r="2.2"/>
+                        <rect class="ck-glass" x="76" y="128" width="24" height="24" rx="2"/>
+                        <rect class="ck-glass" x="160" y="128" width="24" height="24" rx="2"/>
+                        <path class="ck-mullion" d="M88,128V152M76,140H100M172,128V152M160,140H184"/>
+                    </g>
+                    <g class="gift-lid">
+                        <rect class="ck-chimney" x="164" y="44" width="17" height="42"/>
+                        <polygon class="ck-roof" points="42,112 130,34 218,112"/>
+                        <polygon class="ck-eave" points="42,112 218,112 212,121 48,121"/>
+                        <circle class="ck-attic" cx="130" cy="84" r="13"/>
+                        <text class="ck-heart" x="130" y="90" text-anchor="middle">♡</text>
+                    </g>
+                </svg>
+                <svg class="gift-illustration illustration-alt illustration-chest" viewBox="0 0 260 230" aria-hidden="true">
+                    <defs><clipPath id="chDome"><path d="M40,124V100A90,62 0 0 1 220,100V124Z"/></clipPath></defs>
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <rect class="ch-body" x="40" y="118" width="180" height="80" rx="6"/>
+                        <rect class="ch-inside" x="46" y="112" width="168" height="12"/>
+                        <path class="ch-plank" d="M40,152H220M40,176H220"/>
+                        <rect class="ch-band" x="66" y="118" width="14" height="80"/>
+                        <rect class="ch-band" x="180" y="118" width="14" height="80"/>
+                        <rect class="ch-lock" x="119" y="128" width="22" height="26" rx="3"/>
+                        <circle class="ch-keyhole" cx="130" cy="139" r="3"/>
+                        <path class="ch-keyhole" d="M128.5,141h3l1,8h-5Z"/>
+                    </g>
+                    <g class="gift-lid">
+                        <path class="ch-lid" d="M40,124V100A90,62 0 0 1 220,100V124Z"/>
+                        <g clip-path="url(#chDome)"><rect class="ch-band" x="66" y="30" width="14" height="96"/><rect class="ch-band" x="180" y="30" width="14" height="96"/></g>
+                        <rect class="ch-rim" x="36" y="116" width="188" height="10" rx="3"/>
+                        <rect class="ch-band" x="123" y="112" width="14" height="16" rx="3"/>
+                    </g>
+                </svg>
+                <svg class="gift-illustration illustration-alt illustration-new illustration-envelope" viewBox="0 0 260 230" aria-hidden="true">
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <rect class="nb" x="45" y="100" width="170" height="100" rx="4"/>
+                        <polygon class="nl" points="45,100 130,158 45,200"/>
+                        <polygon class="nl" points="215,100 130,158 215,200"/>
+                        <polygon class="nb" points="45,200 130,148 215,200"/>
+                        <rect class="nd" x="45" y="100" width="170" height="8" rx="2"/>
+                    </g>
+                    <g class="gift-lid">
+                        <polygon class="nl" points="42,98 218,98 130,170"/>
+                        <polygon points="42,98 218,98 130,170" fill="#fff" fill-opacity=".2"/>
+                        <circle class="na" cx="130" cy="158" r="11"/>
+                        <text x="130" y="163" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#fff">♡</text>
+                    </g>
+                </svg>
+                <svg class="gift-illustration illustration-alt illustration-new illustration-pouch" viewBox="0 0 260 230" aria-hidden="true">
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <path class="nb" d="M72,112C28,132 26,192 72,198H188C234,192 232,132 188,112Z"/>
+                        <ellipse class="nd" cx="130" cy="112" rx="58" ry="8"/>
+                        <text class="na" x="130" y="172" text-anchor="middle" font-family="Georgia,serif" font-size="22">♡</text>
+                    </g>
+                    <g class="gift-lid">
+                        <path class="nl" d="M74,114Q58,84 78,66H182Q202,84 186,114Z"/>
+                        <line x1="92" y1="70" x2="96" y2="112" stroke="#000" stroke-opacity=".14"/>
+                        <line x1="112" y1="68" x2="113" y2="113" stroke="#000" stroke-opacity=".14"/>
+                        <line x1="148" y1="68" x2="147" y2="113" stroke="#000" stroke-opacity=".14"/>
+                        <line x1="168" y1="70" x2="164" y2="112" stroke="#000" stroke-opacity=".14"/>
+                        <rect class="na" x="68" y="106" width="124" height="9" rx="4.5"/>
+                        <ellipse class="na" cx="112" cy="102" rx="17" ry="8" transform="rotate(-20 112 102)"/>
+                        <ellipse class="na" cx="148" cy="102" rx="17" ry="8" transform="rotate(20 148 102)"/>
+                        <path class="na" d="M127,110L116,134L122,134L130,114ZM133,110L144,134L138,134L130,114Z"/>
+                        <circle cx="130" cy="106" r="6" fill="#000" fill-opacity=".22"/>
+                    </g>
+                </svg>
+                <svg class="gift-illustration illustration-alt illustration-new illustration-cake" viewBox="0 0 260 230" aria-hidden="true">
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <path class="nb" d="M50,142V185A80,18 0 0 0 210,185V142Z"/>
+                        <path class="na" d="M50,164V172A80,18 0 0 0 210,172V164A80,18 0 0 1 50,164Z"/>
+                        <ellipse class="nl" cx="130" cy="142" rx="80" ry="18"/>
+                    </g>
+                    <g class="gift-lid">
+                        <path class="nb" d="M75,100V136A55,15 0 0 0 185,136V100Z"/>
+                        <path d="M75,100V136A55,15 0 0 0 185,136V100Z" fill="#000" fill-opacity=".06"/>
+                        <ellipse class="nl" cx="130" cy="100" rx="55" ry="15"/>
+                        <text class="na" x="130" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="17">♡</text>
+                        <line x1="130" y1="88" x2="138" y2="72" stroke="#5a7a4a" stroke-width="2"/>
+                        <circle class="na" cx="130" cy="92" r="7"/>
+                    </g>
+                </svg>
+                <svg class="gift-illustration illustration-alt illustration-new illustration-heart" viewBox="0 0 260 230" aria-hidden="true">
+                    <defs><path id="romHeart" d="M130,172C75,132 58,100 82,78C102,62 124,72 130,90C136,72 158,62 178,78C202,100 185,132 130,172Z"/></defs>
+                    <ellipse class="gift-shadow" cx="130" cy="205" rx="100" ry="15"></ellipse>
+                    <g class="gift-box">
+                        <use href="#romHeart" y="34" class="nb"/><use href="#romHeart" y="32" class="nb"/><use href="#romHeart" y="30" class="nb"/><use href="#romHeart" y="28" class="nb"/><use href="#romHeart" y="26" class="nb"/><use href="#romHeart" y="24" class="nb"/><use href="#romHeart" y="22" class="nb"/><use href="#romHeart" y="20" class="nb"/><use href="#romHeart" y="18" class="nb"/>
+                        <use href="#romHeart" y="16" class="nd"/>
+                    </g>
+                    <g class="gift-lid">
+                        <use href="#romHeart" y="16" class="nl"/><use href="#romHeart" y="14" class="nl"/><use href="#romHeart" y="12" class="nl"/><use href="#romHeart" y="10" class="nl"/><use href="#romHeart" y="8" class="nl"/><use href="#romHeart" y="6" class="nl"/><use href="#romHeart" y="4" class="nl"/><use href="#romHeart" y="2" class="nl"/><use href="#romHeart" y="0" class="nl"/>
+                        <use href="#romHeart" y="-2" class="nl"/>
+                        <use href="#romHeart" y="-2" fill="#fff" fill-opacity=".2"/>
+                        <ellipse class="na" cx="113" cy="84" rx="16" ry="7.5" transform="rotate(-25 113 84)"/>
+                        <ellipse class="na" cx="147" cy="84" rx="16" ry="7.5" transform="rotate(25 147 84)"/>
+                        <path class="na" d="M127,92L112,112L119,113L130,97ZM133,92L148,112L141,113L130,97Z"/>
+                        <circle cx="130" cy="88" r="6.5" class="na"/>
+                        <circle cx="130" cy="88" r="6.5" fill="#000" fill-opacity=".2"/>
+                    </g>
+                </svg>
             </button>
 
             <div class="controls">
@@ -55,19 +185,277 @@
     <dialog class="customize-dialog" id="customize-dialog">
         <form id="customize-form">
             <button class="close-button" id="close-dialog" type="button" aria-label="Close">×</button>
-            <p class="dialog-eyebrow">MAKE IT PERSONAL</p>
-            <h1>Create your own</h1>
+            <p class="dialog-eyebrow" id="customize-eyebrow">MAKE IT PERSONAL</p>
+            <h1 id="customize-heading">Create your own</h1>
 
-            <label for="recipient-input">Who is it for?</label>
-            <input id="recipient-input" name="recipient" maxlength="24" value="you" required>
+            <div class="dialog-fields" id="message-fields">
+                <label for="recipient-input">Who is it for?</label>
+                <input id="recipient-input" name="recipient" maxlength="24" value="you" required>
 
-            <label for="message-input">Your message</label>
-            <textarea id="message-input" name="message" maxlength="110" rows="3" required>I made this little gift just for you.</textarea>
+                <label for="message-input">Your message</label>
+                <textarea id="message-input" name="message" maxlength="110" rows="3" required>I made this little gift just for you.</textarea>
 
-            <label for="sender-input">From</label>
-            <input id="sender-input" name="sender" maxlength="24" value="someone special" required>
+                <label for="sender-input">From</label>
+                <input id="sender-input" name="sender" maxlength="24" value="someone special" required>
+            </div>
 
-            <button class="button button-primary submit-button" type="submit">Wrap it up</button>
+            <div class="dialog-fields design-fields" id="design-fields" hidden>
+            <fieldset class="design-options">
+                <legend>Box design</legend>
+                <div class="design-choices">
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="cube" aria-pressed="true">
+                        <span class="design-swatch swatch-cube" aria-hidden="true"></span>
+                        <span>Cube</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="hatbox" aria-pressed="false">
+                        <span class="design-swatch swatch-hatbox" aria-hidden="true"></span>
+                        <span>Hatbox</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="cottage" aria-pressed="false">
+                        <span class="design-swatch swatch-cottage" aria-hidden="true"></span>
+                        <span>Cottage</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="chest" aria-pressed="false">
+                        <span class="design-swatch swatch-chest" aria-hidden="true"></span>
+                        <span>Chest</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="envelope" aria-pressed="false">
+                        <span class="design-swatch swatch-envelope" aria-hidden="true"></span>
+                        <span>Envelope</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="pouch" aria-pressed="false">
+                        <span class="design-swatch swatch-pouch" aria-hidden="true"></span>
+                        <span>Pouch</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="cake" aria-pressed="false">
+                        <span class="design-swatch swatch-cake" aria-hidden="true"></span>
+                        <span>Cake</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="box" data-design-value="heart" aria-pressed="false">
+                        <span class="design-swatch swatch-heart" aria-hidden="true"></span>
+                        <span>Heart</span>
+                    </button>
+                </div>
+            </fieldset>
+
+            <fieldset class="design-options">
+                <legend>Box color</legend>
+                <div class="design-choices color-dots">
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="default" title="Default" aria-pressed="true">
+                        <span class="design-swatch swatch-default" aria-hidden="true"></span>
+                        <span>Default</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="midnight" title="Midnight" aria-pressed="false">
+                        <span class="design-swatch swatch-midnight" aria-hidden="true"></span>
+                        <span>Midnight</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="rose" title="Rose" aria-pressed="false">
+                        <span class="design-swatch swatch-rose" aria-hidden="true"></span>
+                        <span>Rose</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="forest" title="Forest" aria-pressed="false">
+                        <span class="design-swatch swatch-forest" aria-hidden="true"></span>
+                        <span>Forest</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="ruby" title="Ruby" aria-pressed="false">
+                        <span class="design-swatch swatch-ruby" aria-hidden="true"></span>
+                        <span>Ruby</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="ocean" title="Ocean" aria-pressed="false">
+                        <span class="design-swatch swatch-ocean" aria-hidden="true"></span>
+                        <span>Ocean</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="royal" title="Royal" aria-pressed="false">
+                        <span class="design-swatch swatch-royal" aria-hidden="true"></span>
+                        <span>Royal</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="teal" title="Teal" aria-pressed="false">
+                        <span class="design-swatch swatch-teal" aria-hidden="true"></span>
+                        <span>Teal</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="sage" title="Sage" aria-pressed="false">
+                        <span class="design-swatch swatch-sage" aria-hidden="true"></span>
+                        <span>Sage</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="lavender" title="Lavender" aria-pressed="false">
+                        <span class="design-swatch swatch-lavender" aria-hidden="true"></span>
+                        <span>Lavender</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="plum" title="Plum" aria-pressed="false">
+                        <span class="design-swatch swatch-plum" aria-hidden="true"></span>
+                        <span>Plum</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="sakura" title="Sakura" aria-pressed="false">
+                        <span class="design-swatch swatch-sakura" aria-hidden="true"></span>
+                        <span>Sakura</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="coral" title="Coral" aria-pressed="false">
+                        <span class="design-swatch swatch-coral" aria-hidden="true"></span>
+                        <span>Coral</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="sunshine" title="Sunshine" aria-pressed="false">
+                        <span class="design-swatch swatch-sunshine" aria-hidden="true"></span>
+                        <span>Sunshine</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="gold" title="Gold" aria-pressed="false">
+                        <span class="design-swatch swatch-gold" aria-hidden="true"></span>
+                        <span>Gold</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="charcoal" title="Charcoal" aria-pressed="false">
+                        <span class="design-swatch swatch-charcoal" aria-hidden="true"></span>
+                        <span>Charcoal</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="boxColor" data-design-value="snow" title="Snow" aria-pressed="false">
+                        <span class="design-swatch swatch-snow" aria-hidden="true"></span>
+                        <span>Snow</span>
+                    </button>
+                </div>
+            </fieldset>
+
+            <fieldset class="design-options">
+                <legend>Paper design</legend>
+                <div class="design-choices">
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="classic" aria-pressed="true">
+                        <span class="design-swatch swatch-classic" aria-hidden="true"></span>
+                        <span>Classic</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="botanical" aria-pressed="false">
+                        <span class="design-swatch swatch-botanical" aria-hidden="true"></span>
+                        <span>Botanical</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="confetti" aria-pressed="false">
+                        <span class="design-swatch swatch-confetti" aria-hidden="true"></span>
+                        <span>Confetti</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="ruled" aria-pressed="false">
+                        <span class="design-swatch swatch-ruled" aria-hidden="true"></span>
+                        <span>Notebook</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="watercolor" aria-pressed="false">
+                        <span class="design-swatch swatch-watercolor" aria-hidden="true"></span>
+                        <span>Watercolor</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="starry" aria-pressed="false">
+                        <span class="design-swatch swatch-starry" aria-hidden="true"></span>
+                        <span>Starry</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="kraft" aria-pressed="false">
+                        <span class="design-swatch swatch-kraft" aria-hidden="true"></span>
+                        <span>Kraft</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="grid" aria-pressed="false">
+                        <span class="design-swatch swatch-grid" aria-hidden="true"></span>
+                        <span>Grid</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="vintage" aria-pressed="false">
+                        <span class="design-swatch swatch-vintage" aria-hidden="true"></span>
+                        <span>Vintage</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="loveletter" aria-pressed="false">
+                        <span class="design-swatch swatch-loveletter" aria-hidden="true"></span>
+                        <span>Love letter</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="rosegold" aria-pressed="false">
+                        <span class="design-swatch swatch-rosegold" aria-hidden="true"></span>
+                        <span>Rose gold</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="paper" data-design-value="valentine" aria-pressed="false">
+                        <span class="design-swatch swatch-valentine" aria-hidden="true"></span>
+                        <span>Valentine</span>
+                    </button>
+                </div>
+            </fieldset>
+
+            <fieldset class="design-options">
+                <legend>Background</legend>
+                <div class="design-choices">
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="warm" aria-pressed="true">
+                        <span class="design-swatch swatch-warm" aria-hidden="true"></span>
+                        <span>Warm</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="blush" aria-pressed="false">
+                        <span class="design-swatch swatch-blush" aria-hidden="true"></span>
+                        <span>Blush</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="garden" aria-pressed="false">
+                        <span class="design-swatch swatch-garden" aria-hidden="true"></span>
+                        <span>Garden</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="dusk" aria-pressed="false">
+                        <span class="design-swatch swatch-dusk" aria-hidden="true"></span>
+                        <span>Dusk</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="sky" aria-pressed="false">
+                        <span class="design-swatch swatch-sky" aria-hidden="true"></span>
+                        <span>Sky</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="picnic" aria-pressed="false">
+                        <span class="design-swatch swatch-picnic" aria-hidden="true"></span>
+                        <span>Picnic</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="mint" aria-pressed="false">
+                        <span class="design-swatch swatch-mint" aria-hidden="true"></span>
+                        <span>Mint</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="polka" aria-pressed="false">
+                        <span class="design-swatch swatch-polka" aria-hidden="true"></span>
+                        <span>Polka</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="sunburst" aria-pressed="false">
+                        <span class="design-swatch swatch-sunburst" aria-hidden="true"></span>
+                        <span>Sunburst</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="heartfield" aria-pressed="false">
+                        <span class="design-swatch swatch-heartfield" aria-hidden="true"></span>
+                        <span>Hearts</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="bokeh" aria-pressed="false">
+                        <span class="design-swatch swatch-bokeh" aria-hidden="true"></span>
+                        <span>Bokeh</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="rosewater" aria-pressed="false">
+                        <span class="design-swatch swatch-rosewater" aria-hidden="true"></span>
+                        <span>Rosewater</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="background" data-design-value="starry" aria-pressed="false">
+                        <span class="design-swatch swatch-starry" aria-hidden="true"></span>
+                        <span>Starry</span>
+                    </button>
+                </div>
+            </fieldset>
+
+            <fieldset class="design-options">
+                <legend>Confetti</legend>
+                <div class="design-choices">
+                    <button class="design-choice" type="button" data-design-group="confetti" data-design-value="mixed" aria-pressed="true">
+                        <span class="design-swatch swatch-mixed" aria-hidden="true"></span>
+                        <span>Mixed</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="confetti" data-design-value="stars" aria-pressed="false">
+                        <span class="design-swatch swatch-stars" aria-hidden="true"></span>
+                        <span>Stars</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="confetti" data-design-value="bubbles" aria-pressed="false">
+                        <span class="design-swatch swatch-bubbles" aria-hidden="true"></span>
+                        <span>Bubbles</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="confetti" data-design-value="sparkle" aria-pressed="false">
+                        <span class="design-swatch swatch-sparkle" aria-hidden="true"></span>
+                        <span>Sparkle</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="confetti" data-design-value="hearts" aria-pressed="false">
+                        <span class="design-swatch swatch-hearts" aria-hidden="true"></span>
+                        <span>Hearts</span>
+                    </button>
+                    <button class="design-choice" type="button" data-design-group="confetti" data-design-value="petals" aria-pressed="false">
+                        <span class="design-swatch swatch-petals" aria-hidden="true"></span>
+                        <span>Petals</span>
+                    </button>
+                </div>
+            </fieldset>
+            </div>
+
+            <button class="button button-primary submit-button" id="customize-submit" type="submit">Wrap it up</button>
             <p class="dialog-status" id="customize-status" role="status" aria-live="polite"></p>
         </form>
     </dialog>

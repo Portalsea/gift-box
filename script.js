@@ -1,10 +1,16 @@
 const scene = document.querySelector(".gift-scene");
 const giftButton = document.getElementById("gift-button");
 const replayButton = document.getElementById("replay-button");
+const designButton = document.getElementById("design-button");
 const customizeButton = document.getElementById("customize-button");
 const customizeDialog = document.getElementById("customize-dialog");
 const shareDialog = document.getElementById("share-dialog");
 const customizeForm = document.getElementById("customize-form");
+const customizeEyebrow = document.getElementById("customize-eyebrow");
+const customizeHeading = document.getElementById("customize-heading");
+const customizeSubmit = document.getElementById("customize-submit");
+const messageFields = document.getElementById("message-fields");
+const designFields = document.getElementById("design-fields");
 const closeDialogButton = document.getElementById("close-dialog");
 const closeShareDialogButton = document.getElementById("close-share-dialog");
 const recipientInput = document.getElementById("recipient-input");
@@ -22,14 +28,34 @@ const shareStatus = document.getElementById("share-status");
 const copyLinkButton = document.getElementById("copy-link");
 const shareLinkButton = document.getElementById("share-link-button");
 const customizeFields = [recipientInput, messageInput, senderInput];
+const designChoices = Array.from(document.querySelectorAll(".design-choice"));
+const legacyBoxColors = ["midnight", "rose", "forest"];
+const designValues = {
+    box: ["cube", "hatbox", "cottage", "chest", "envelope", "pouch", "cake", "heart"],
+    boxColor: ["default", "ruby", "ocean", "royal", "teal", "sage", "lavender", "plum", "sakura", "coral", "sunshine", "gold", "charcoal", "snow"].concat(legacyBoxColors),
+    confetti: ["mixed", "stars", "bubbles", "sparkle", "hearts", "petals"],
+    paper: ["classic", "botanical", "confetti", "ruled", "watercolor", "starry", "kraft", "grid", "vintage", "loveletter", "rosegold", "valentine"],
+    background: ["warm", "blush", "garden", "dusk", "sky", "picnic", "mint", "polka", "sunburst", "heartfield", "bokeh", "rosewater", "starry"]
+};
+const defaultDesigns = {
+    box: "cube",
+    boxColor: "default",
+    confetti: "mixed",
+    paper: "classic",
+    background: "warm"
+};
 const defaultMessage = {
     recipient: "you",
     message: "I made this little gift just for you.",
-    sender: "someone special"
+    sender: "someone special",
+    designs: defaultDesigns
 };
 
 let animationTimer = 0;
+let confettiStyle = "";
 let pendingMessage = null;
+let selectedDesigns = Object.assign({}, defaultDesigns);
+let customizeMode = "message";
 
 function setAppStatus(message) {
     appStatus.textContent = message;
@@ -51,22 +77,64 @@ function setGiftMessage(data) {
     recipientText.textContent = data.recipient;
     messageText.textContent = data.message;
     senderText.textContent = data.sender;
+    setDesigns(data.designs);
 }
 
-function fillConfetti() {
-    const colors = ["#c9ad78", "#d9c7a6", "#d8a8a0", "#b8c2ad", "#e7d8bd"];
+function setDesigns(designs) {
+    selectedDesigns = Object.assign({}, defaultDesigns, designs);
+    if (legacyBoxColors.includes(selectedDesigns.box)) {
+        if (designs.boxColor === undefined) {
+            selectedDesigns.boxColor = selectedDesigns.box;
+        }
+        selectedDesigns.box = "cube";
+    }
+
+    scene.dataset.boxDesign = selectedDesigns.box;
+    scene.dataset.boxColor = selectedDesigns.boxColor;
+    letter.dataset.paperDesign = selectedDesigns.paper;
+    document.body.dataset.background = selectedDesigns.background;
+    scene.dataset.confetti = selectedDesigns.confetti;
+    if (selectedDesigns.confetti !== confettiStyle) {
+        fillConfetti(selectedDesigns.confetti);
+    }
+
+    designChoices.forEach(function (choice) {
+        const isSelected = selectedDesigns[choice.dataset.designGroup] === choice.dataset.designValue;
+        choice.setAttribute("aria-pressed", String(isSelected));
+    });
+}
+
+const confettiStyles = {
+    mixed: { glyph: "", colors: ["#c9ad78", "#d9c7a6", "#d8a8a0", "#b8c2ad", "#e7d8bd"] },
+    stars: { glyph: "\u2605\uFE0E", colors: ["#e7c46a", "#f2d98a", "#d8b86a", "#f6e7b4", "#c9ad78"] },
+    bubbles: { glyph: "", colors: ["#8bbbd8", "#a8cfe8", "#9ccfc0", "#b9d9ee"] },
+    sparkle: { glyph: "\u2726\uFE0E", colors: ["#e7c46a", "#9aa5d8", "#d3a8e0", "#f2d98a", "#bcd3ee"] },
+    hearts: { glyph: "\u2665\uFE0E", colors: ["#e5677f", "#f08aa0", "#c9374f", "#f5a5b5", "#d9546e"] },
+    petals: { glyph: "", colors: ["#f2a7b8", "#f7c6d0", "#e98aa2", "#fbd0d8", "#d96a85"] }
+};
+
+function fillConfetti(style) {
+    const key = confettiStyles[style] ? style : "mixed";
+    const config = confettiStyles[key];
     const fragment = document.createDocumentFragment();
+
+    confettiStyle = key;
+    confetti.textContent = "";
 
     for (let index = 0; index < 38; index += 1) {
         const piece = document.createElement("span");
         piece.className = "confetti-piece";
+        if (config.glyph) {
+            piece.textContent = config.glyph;
+            piece.classList.add("is-glyph");
+        }
         piece.style.setProperty("--left", `${Math.random() * 100}%`);
         piece.style.setProperty("--size", `${4 + Math.random() * 5}px`);
         piece.style.setProperty("--duration", `${7 + Math.random() * 8}s`);
         piece.style.setProperty("--delay", `${-Math.random() * 14}s`);
         piece.style.setProperty("--drift", `${Math.round(Math.random() * 120 - 60)}px`);
         piece.style.setProperty("--rotation", `${Math.round(Math.random() * 720 - 360)}deg`);
-        piece.style.setProperty("--color", colors[Math.floor(Math.random() * colors.length)]);
+        piece.style.setProperty("--color", config.colors[Math.floor(Math.random() * config.colors.length)]);
         fragment.append(piece);
     }
 
@@ -83,7 +151,23 @@ function isValidMessage(data) {
         && data.message.length <= 110
         && typeof data.sender === "string"
         && data.sender.trim().length > 0
-        && data.sender.length <= 24;
+        && data.sender.length <= 24
+        && isValidDesigns(data.designs);
+}
+
+function isValidDesigns(designs) {
+    if (designs === undefined) {
+        return true;
+    }
+
+    return designs
+        && typeof designs === "object"
+        && !Array.isArray(designs)
+        && Object.keys(designValues).every(function (group) {
+            return designs[group] === undefined
+                || designValues[group].includes(designs[group])
+                || group === "box" && legacyBoxColors.includes(designs[group]);
+        });
 }
 
 function encodeUtf8ToBase64Url(data) {
@@ -147,7 +231,7 @@ function loadSharedMessage() {
         }
 
         pendingMessage = data;
-        setGiftMessage(defaultMessage);
+        setGiftMessage(data);
         setGiftOpen(false);
         setAppStatus("Hadiah siap. Klik kotaknya untuk membaca pesan.");
     } catch (error) {
@@ -170,6 +254,13 @@ function playGiftAnimation() {
 
 function saveMessage(event) {
     event.preventDefault();
+    if (customizeMode === "design") {
+        saveGiftData(Object.assign({}, pendingMessage || defaultMessage, {
+            designs: Object.assign({}, selectedDesigns)
+        }));
+        return;
+    }
+
     const values = customizeFields.map(function (field) {
         return field.value.trim();
     });
@@ -191,10 +282,15 @@ function saveMessage(event) {
     const messageData = {
         recipient: values[0],
         message: values[1],
-        sender: values[2]
+        sender: values[2],
+        designs: Object.assign({}, selectedDesigns)
     };
+    saveGiftData(messageData);
+}
+
+function saveGiftData(messageData) {
     pendingMessage = messageData;
-    setGiftMessage(defaultMessage);
+    setGiftMessage(messageData);
     setGiftOpen(false);
     customizeStatus.textContent = "";
     customizeDialog.close();
@@ -210,6 +306,32 @@ function saveMessage(event) {
     shareStatus.textContent = "";
     setAppStatus("");
     shareDialog.showModal();
+}
+
+function openCustomizeDialog(mode) {
+    customizeMode = mode;
+    setAppStatus("");
+    customizeStatus.textContent = "";
+    setDesigns(pendingMessage ? pendingMessage.designs : defaultDesigns);
+
+    const designMode = mode === "design";
+    messageFields.hidden = designMode;
+    designFields.hidden = !designMode;
+    customizeFields.forEach(function (field) {
+        field.disabled = designMode;
+    });
+    customizeEyebrow.textContent = designMode ? "MAKE IT YOURS" : "MAKE IT PERSONAL";
+    customizeHeading.textContent = designMode ? "Customize your gift" : "Create your own";
+    customizeSubmit.textContent = designMode ? "Apply design" : "Wrap it up";
+
+    customizeDialog.showModal();
+    (designMode ? designChoices[0] : recipientInput).focus();
+}
+
+function discardDesignChanges() {
+    if (customizeMode === "design") {
+        setDesigns(pendingMessage ? pendingMessage.designs : defaultDesigns);
+    }
 }
 
 async function copyShareLink() {
@@ -268,16 +390,32 @@ giftButton.addEventListener("click", function () {
 
 replayButton.addEventListener("click", playGiftAnimation);
 
+designButton.addEventListener("click", function () {
+    openCustomizeDialog("design");
+});
+
 customizeButton.addEventListener("click", function () {
-    setAppStatus("");
-    customizeStatus.textContent = "";
-    customizeDialog.showModal();
-    recipientInput.focus();
+    openCustomizeDialog("message");
+});
+
+designChoices.forEach(function (choice) {
+    choice.addEventListener("click", function () {
+        const group = choice.dataset.designGroup;
+        const value = choice.dataset.designValue;
+        if (!designValues[group] || !designValues[group].includes(value)) {
+            return;
+        }
+
+        setDesigns(Object.assign({}, selectedDesigns, { [group]: value }));
+    });
 });
 
 closeDialogButton.addEventListener("click", function () {
+    discardDesignChanges();
     customizeDialog.close();
 });
+
+customizeDialog.addEventListener("cancel", discardDesignChanges);
 
 closeShareDialogButton.addEventListener("click", function () {
     shareDialog.close();
